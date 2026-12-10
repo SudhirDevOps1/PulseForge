@@ -14,7 +14,6 @@ members = [
 version = "0.6.0"
 edition = "2021"
 license = "MIT"
-authors = ["PulseForge Contributors"]
 
 [workspace.dependencies]
 # Async runtime (minimal features for low binary size and fast build)
@@ -39,7 +38,6 @@ rusqlite = { version = "0.32", features = ["bundled"] }
 
 # HTTP server & client
 axum = "0.7"
-tower-http = { version = "0.6", features = ["cors", "limit"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 
 # Cryptography
@@ -60,7 +58,6 @@ windows = { version = "0.58", features = [
 ] }
 
 # Tauri v2
-tauri = { version = "2", features = [] }
 tauri-build = { version = "2", features = [] }
 tauri-plugin-shell = "2"
 tauri-plugin-notification = "2"
