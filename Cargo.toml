@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/flowtrack-core",
+    "crates/flowtrack-db",
+    "crates/flowtrack-tracker",
+    "crates/flowtrack-wakatime",
+    "crates/flowtrack-rpc",
+    "crates/flowtrack-sync",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.6.0"
+edition = "2021"
+license = "MIT"
+authors = ["PulseForge Contributors"]
+
+[workspace.dependencies]
+# Async runtime (minimal features for low binary size and fast build)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util"] }
+
+# Serialization & time
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Error handling & logging
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+
+# Regex & utilities
+regex = "1"
+
+# Database
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# HTTP server & client
+axum = "0.7"
+tower-http = { version = "0.6", features = ["cors", "limit"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Cryptography
+aes-gcm = "0.10"
+pbkdf2 = "0.12"
+sha2 = "0.10"
+hmac = "0.12"
+rand = "0.8"
+base64 = "0.22"
+
+# Windows API
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+] }
+
+# Tauri v2
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-notification = "2"
+
+# Workspace crates
+flowtrack-core = { path = "crates/flowtrack-core" }
+flowtrack-db = { path = "crates/flowtrack-db" }
+flowtrack-tracker = { path = "crates/flowtrack-tracker" }
+flowtrack-wakatime = { path = "crates/flowtrack-wakatime" }
+flowtrack-rpc = { path = "crates/flowtrack-rpc" }
+flowtrack-sync = { path = "crates/flowtrack-sync" }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
