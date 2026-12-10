@@ -34,7 +34,7 @@ export const HelpMessages = {
   backendActivity: {
     title: "App & Tab Usage",
     description: "See which applications and websites you spend the most time on, categorized as productive, distracting, or neutral.",
-    tip: "To enable this feature, start the backend service using the start_local.bat (Windows) or start_local.sh (macOS/Linux) script.",
+    tip: "Tracking starts automatically in the PulseForge desktop app. In browser mode, run the local API (PULSEFORGE_LOCAL_API=1) to see activity data.",
   },
   
   achievements: {
@@ -58,9 +58,9 @@ export const TroubleshootingTips = {
   backendOffline: {
     problem: "Backend server is offline",
     solutions: [
-      "Make sure you've started the backend service using start_local.bat (Windows) or start_local.sh (macOS/Linux)",
-      "Check that the port 5000 is not blocked by a firewall",
-      "Ensure the Python environment is properly set up with all dependencies installed",
+      "Restart PulseForge - the Rust backend starts automatically with the desktop app",
+      "Check that port 5001 (local query API) or 7777 (WakaTime receiver) is not blocked by a firewall",
+      "If another app is already using the port, stop it and restart PulseForge",
     ],
   },
   
@@ -68,7 +68,7 @@ export const TroubleshootingTips = {
     problem: "No activity data showing",
     solutions: [
       "Backend must be running and connected",
-      "Allow FlowTrack some time to collect data (at least 1-2 minutes)",
+      "Allow PulseForge some time to collect data (at least 1-2 minutes)",
       "Make sure you're actively using applications and switching between windows",
       "Check that your operating system (Windows/macOS/Linux) is supported",
     ],
@@ -89,7 +89,7 @@ export const TroubleshootingTips = {
     solutions: [
       "Close unnecessary browser tabs to free up memory",
       "Clear browser cache and temporary files",
-      "Disable browser extensions that might interfere with FlowTrack",
+      "Disable browser extensions that might interfere with PulseForge",
       "Check your internet connection speed",
     ],
   },

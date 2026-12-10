@@ -130,7 +130,7 @@ export function CommandPaletteModal() {
         }
 
         // 2. Flashcards from Local Storage
-        const cardsRaw = localStorage.getItem("flashcards") || localStorage.getItem("flowtrack_cards");
+        const cardsRaw = localStorage.getItem("flashcards") || localStorage.getItem("pulseforge_cards");
         if (cardsRaw) {
           try {
             const cards = JSON.parse(cardsRaw);
@@ -152,7 +152,7 @@ export function CommandPaletteModal() {
         }
 
         // 2. Study Portals (Custom & Bookmarks)
-        const customPortalsRaw = localStorage.getItem("flowtrack_custom_sites");
+        const customPortalsRaw = localStorage.getItem("pulseforge_custom_sites");
         if (customPortalsRaw) {
           try {
             const portals = JSON.parse(customPortalsRaw);

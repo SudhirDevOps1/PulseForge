@@ -16,7 +16,7 @@ describe("Block Match Engine (Part G / F5)", () => {
       expect(isSystemProtected("dwm.exe")).toBe(true);
       expect(isSystemProtected("svchost.exe")).toBe(true);
       expect(isSystemProtected("electron.exe")).toBe(true);
-      expect(isSystemProtected("FlowTrackPro.exe")).toBe(true);
+      expect(isSystemProtected("PulseForgePro.exe")).toBe(true);
       expect(isSystemProtected("whatsapp.exe")).toBe(false);
       expect(isSystemProtected("discord.exe")).toBe(false);
     });

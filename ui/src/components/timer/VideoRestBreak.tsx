@@ -88,7 +88,7 @@ export function VideoRestBreak() {
 
     // Trigger Desktop Notification if permitted
     if ("Notification" in window && Notification.permission === "granted") {
-      sendNotification("FlowTrack Rest Break! 🎬", {
+      sendNotification("PulseForge Rest Break! 🎬", {
         body: `Time for a ${schedule.restMinutes}-minute break. Watch a relaxing video!`,
         tag: "rest-break",
         badge: "🎬"

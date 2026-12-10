@@ -475,7 +475,7 @@ export function AppTrackingPage() {
     }
     const res = await ipc.invoke("auto-configure-wakatime-cfg");
     if (res?.ok) {
-      alert("Success! Configured ~/.wakatime.cfg pointing to FlowTrack (127.0.0.1:7777).\n\nNow open VS Code, Cursor, or JetBrains with the WakaTime extension installed. Your real files and projects will stream live into FlowTrack!");
+      alert("Success! Configured ~/.wakatime.cfg pointing to PulseForge (127.0.0.1:7777).\n\nNow open VS Code, Cursor, or JetBrains with the WakaTime extension installed. Your real files and projects will stream live into PulseForge!");
     } else {
       alert(res?.error || "Could not write ~/.wakatime.cfg. You can copy the manual configuration below.");
     }
@@ -1215,9 +1215,9 @@ export function AppTrackingPage() {
       <AnimatePresence mode="wait">
         <motion.div key="usage" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="space-y-5">
 
-            {/* ── FlowTrack Core Engines Status Bar ── */}
+            {/* ── PulseForge Core Engines Status Bar ── */}
             <div className="grid sm:grid-cols-2 gap-3">
-              {/* FlowTrack Sensor Core */}
+              {/* PulseForge Sensor Core */}
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/30 via-slate-900 to-slate-950 border border-emerald-500/20 flex items-start gap-3">
                 <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
                   <Shield className="w-4 h-4" />
@@ -1225,7 +1225,7 @@ export function AppTrackingPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <span>FlowTrack Native Sensor Core</span>
+                      <span>PulseForge Native Sensor Core</span>
                       <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         100% PRIVATE
                       </span>
@@ -1240,7 +1240,7 @@ export function AppTrackingPage() {
                 </div>
               </div>
 
-              {/* FlowTrack Developer Intelligence */}
+              {/* PulseForge Developer Intelligence */}
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-cyan-950/30 via-slate-900 to-slate-950 border border-cyan-500/20 flex items-start gap-3">
                 <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
                   <Terminal className="w-4 h-4" />
@@ -1248,7 +1248,7 @@ export function AppTrackingPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <span>FlowTrack Developer Intelligence</span>
+                      <span>PulseForge Developer Intelligence</span>
                       <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                         PORT 7777
                       </span>
@@ -1340,7 +1340,7 @@ export function AppTrackingPage() {
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-bold text-white flex items-center gap-2">
                         <Monitor className="w-4 h-4 text-indigo-400" /> App Usage
-                        <span className="text-[10px] text-slate-600 font-normal">(FlowTrack excluded)</span>
+                        <span className="text-[10px] text-slate-600 font-normal">(PulseForge excluded)</span>
                       </h3>
                       <span className="text-[10px] text-slate-500 uppercase font-bold">by time</span>
                     </div>
@@ -1879,12 +1879,12 @@ export function AppTrackingPage() {
                   )}
                 </Panel>
 
-                {/* ── 6. FlowTrack Studio Quick Setup Assistant ── */}
+                {/* ── 6. PulseForge Studio Quick Setup Assistant ── */}
                 <Panel className="space-y-3 bg-gradient-to-r from-slate-900 to-slate-950 border border-white/10">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Terminal className="w-4 h-4 text-cyan-400" />
-                      <h4 className="text-xs font-bold text-white">FlowTrack Developer Studio Connection Guide</h4>
+                      <h4 className="text-xs font-bold text-white">PulseForge Developer Studio Connection Guide</h4>
                     </div>
                     <button
                       onClick={() => {
@@ -1900,7 +1900,7 @@ export function AppTrackingPage() {
                     </button>
                   </div>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
-                    Point your IDE telemetry plugin (VS Code, Cursor, Antigravity, JetBrains) to local endpoint <code className="font-mono text-cyan-300 bg-black/40 px-1 py-0.5 rounded">http://127.0.0.1:7777/api/v1</code>. All code metrics stream directly to your FlowTrack dashboard with zero cloud dependency.
+                    Point your IDE telemetry plugin (VS Code, Cursor, Antigravity, JetBrains) to local endpoint <code className="font-mono text-cyan-300 bg-black/40 px-1 py-0.5 rounded">http://127.0.0.1:7777/api/v1</code>. All code metrics stream directly to your PulseForge dashboard with zero cloud dependency.
                   </p>
                 </Panel>
               </div>

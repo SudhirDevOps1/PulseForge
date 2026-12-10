@@ -118,7 +118,7 @@ export function classifyApplication(
 }
 
 /**
- * Checks if the process name or window title belongs to FlowTrack itself
+ * Checks if the process name or window title belongs to PulseForge itself
  */
 export function isSelfApp(appName: string, windowTitle: string = ""): boolean {
   const cleanApp = (appName || "").toLowerCase();
@@ -126,9 +126,7 @@ export function isSelfApp(appName: string, windowTitle: string = ""): boolean {
   return (
     cleanApp.includes("electron") ||
     cleanApp.includes("pulseforge") ||
-    cleanApp.includes("flowtrack") ||
     cleanTitle.includes("pulseforge") ||
-    cleanTitle.includes("flowtrack pro") ||
     cleanTitle.includes("study tracker")
   );
 }

@@ -11,7 +11,7 @@ describe("Backup & Restore Engine (Rule S10)", () => {
       formatName: "dexie",
       formatVersion: 1,
       data: {
-        databaseName: "FlowTrackDatabase",
+        databaseName: "PulseForgeDatabase",
         databaseVersion: 1,
         tables: [
           { name: "flashcards", schema: "++id,deckId" },
@@ -34,7 +34,7 @@ describe("Backup & Restore Engine (Rule S10)", () => {
     const password = "SuperSecretPassword123!";
 
     const encryptedEnvelope = await encryptBackupData(secretData, password);
-    expect(encryptedEnvelope).toContain('"flowtrack_encrypted": true');
+    expect(encryptedEnvelope).toContain('"pulseforge_encrypted": true');
     expect(encryptedEnvelope).toContain('"algorithm": "AES-256-GCM"');
     expect(encryptedEnvelope).toContain('"iterations": 100000');
 

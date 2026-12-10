@@ -148,8 +148,8 @@ function updateDiscordPresence(details: {
           state: "Deep Work Session",
           startTimestamp: details.startTimestamp,
           endTimestamp: details.endTimestamp,
-          largeImageKey: "flowtrack_logo",
-          largeImageText: "FlowTrack Pro",
+          largeImageKey: "pulseforge_logo",
+          largeImageText: "PulseForge",
           smallImageKey: "focus",
           smallImageText: "Deep Focus Mode",
         }).catch(() => {});

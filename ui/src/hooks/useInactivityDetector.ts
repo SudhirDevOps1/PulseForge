@@ -13,7 +13,7 @@ const SYSTEM_POLL_MS = 5_000;
  * LAYER 1: Win32 API (Hardware-Level System Idle Tracker)
  *  - Polls Windows GetLastInputInfo via Electron IPC
  *  - Tracks hardware Mouse, Keyboard, Touchpad, Stylus, Gamepad
- *  - Works globally even when FlowTrack is minimized or in System Tray!
+ *  - Works globally even when PulseForge is minimized or in System Tray!
  *
  * LAYER 2: In-App DOM Event Watcher (Instant Reaction Engine)
  *  - Captures instant mousemove, keydown, scroll, touchstart, wheel events
@@ -103,7 +103,7 @@ export function useInactivityDetector() {
           void state.pauseSession();
 
           if (notificationsEnabled) {
-            const title = "⏸️ FlowTrack – Session Auto-Paused";
+            const title = "⏸️ PulseForge – Session Auto-Paused";
             const body = `No activity detected for ${mins} minutes.\nSession paused — move mouse or type to resume.`;
             if (typeof window !== "undefined" && (window as any).electron?.ipcRenderer) {
               try {
@@ -116,7 +116,7 @@ export function useInactivityDetector() {
                 sendNotification(title, {
                   body,
                   icon: "/icon-192.png",
-                  tag: "flowtrack-autopause",
+                  tag: "pulseforge-autopause",
                 });
               } catch {
                 /* ignore */

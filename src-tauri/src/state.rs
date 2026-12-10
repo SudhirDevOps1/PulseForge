@@ -9,15 +9,15 @@ use std::{
 use chrono::{DateTime, TimeZone, Utc};
 use serde::{Deserialize, Serialize};
 
-use flowtrack_core::{
+use pulseforge_core::{
     break_engine::{BreakEngine, BreakSettings},
     categorizer::classify_application,
     models::AppSettings,
 };
-use flowtrack_db::{ActivityLogRecord, AppDatabase};
-use flowtrack_rpc::{DiscordRpcClient, DEFAULT_CLIENT_ID};
-use flowtrack_tracker::{ActivitySegment, EcoLoopConfig, EcoLoopPoller, NativeSystemSampler};
-use flowtrack_wakatime::{LocalQueryState, WakatimeConfig, WakatimeState};
+use pulseforge_db::{ActivityLogRecord, AppDatabase};
+use pulseforge_rpc::{DiscordRpcClient, DEFAULT_CLIENT_ID};
+use pulseforge_tracker::{ActivitySegment, EcoLoopConfig, EcoLoopPoller, NativeSystemSampler};
+use pulseforge_wakatime::{LocalQueryState, WakatimeConfig, WakatimeState};
 
 /// KV store key for persisted [`AppSettings`].
 pub const KV_SETTINGS_KEY: &str = "desktop_settings";
@@ -79,7 +79,7 @@ pub struct BlockRulesState {
     pub rules: Vec<BlockRule>,
 }
 
-/// Shared Tauri application state wiring all 6 FlowTrack workspace crates.
+/// Shared Tauri application state wiring all 6 PulseForge workspace crates.
 #[derive(Clone)]
 pub struct AppState {
     pub db: Arc<Mutex<AppDatabase>>,
@@ -101,10 +101,15 @@ pub struct AppState {
 }
 
 impl AppState {
-    /// Initializes persistent [`AppState`] backed by `<data_dir>/flowtrack.db`.
+    /// Initializes persistent [`AppState`] backed by `<data_dir>/pulseforge.db`.
     pub fn new(data_dir: PathBuf) -> anyhow::Result<Self> {
         std::fs::create_dir_all(&data_dir)?;
-        let db_path = data_dir.join("flowtrack.db");
+        let db_path = data_dir.join("pulseforge.db");
+        // One-time continuity for data created before the FlowTrack -> PulseForge rename.
+        let legacy_db_path = data_dir.join("flowtrack.db");
+        if !db_path.exists() && legacy_db_path.exists() {
+            let _ = std::fs::rename(&legacy_db_path, &db_path);
+        }
         let db = AppDatabase::open(db_path)?;
         Self::from_database(db, data_dir)
     }
@@ -113,7 +118,7 @@ impl AppState {
     #[cfg(test)]
     pub fn new_in_memory() -> anyhow::Result<Self> {
         let db = AppDatabase::open_in_memory()?;
-        let data_dir = std::env::temp_dir().join(format!("flowtrack-test-{}", uuid::Uuid::new_v4()));
+        let data_dir = std::env::temp_dir().join(format!("pulseforge-test-{}", uuid::Uuid::new_v4()));
         Self::from_database(db, data_dir)
     }
 

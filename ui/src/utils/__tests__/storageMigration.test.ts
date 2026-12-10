@@ -15,12 +15,12 @@ import type { StickyNote } from "../../types/notes";
 
 describe("Storage Migration & Dexie v2 Schema Integrity", () => {
   beforeEach(() => {
-    localStorage.clear();
+    window.localStorage.clear();
     vi.restoreAllMocks();
   });
 
   it("verifies Dexie instance defines all expected v2 store schema properties", () => {
-    expect(db.name).toBe("FlowTrackDB");
+    expect(db.name).toBe("PulseForgeDB");
     // Dexie declares tables property
     expect(db.tables).toBeDefined();
     const tableNames = db.tables.map((t) => t.name);
@@ -53,12 +53,12 @@ describe("Storage Migration & Dexie v2 Schema Integrity", () => {
       },
     ];
 
-    localStorage.setItem(LEGACY_MINDMAP_KEY, JSON.stringify(legacyNodes));
-    localStorage.setItem(LEGACY_STICKY_KEY, JSON.stringify(legacyNotes));
+    window.localStorage.setItem(LEGACY_MINDMAP_KEY, JSON.stringify(legacyNodes));
+    window.localStorage.setItem(LEGACY_STICKY_KEY, JSON.stringify(legacyNotes));
 
     await initStorageMigration();
 
-    expect(localStorage.getItem(MIGRATION_FLAG_KEY)).toBe("v2-done");
+    expect(window.localStorage.getItem(MIGRATION_FLAG_KEY)).toBe("v2-done");
 
     const loadedMap = await loadMindMap();
     expect(loadedMap.nodes.length).toBe(2);

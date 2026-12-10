@@ -38,7 +38,7 @@
 - **Scenario**: Eliminating context-switching to social media, YouTube, or chat apps during study blocks.
 - **Workflow**:
   1. Configure **App & Website Block Rules** (`AppBlockerPage`) and custom **Regex Categorizer** rules.
-  2. Start a Focus Timer — PulseForge's **Strict Mode Blocker** monitors foreground windows in Rust (`flowtrack-tracker`) and flags/minimizes blocked distractions immediately.
+  2. Start a Focus Timer — PulseForge's **Strict Mode Blocker** monitors foreground windows in Rust (`pulseforge-tracker`) and flags/minimizes blocked distractions immediately.
   3. If distracted, **CBT Anti-Procrastination Prompts** help you log why and reset into flow.
   4. At the end of the day, generate a **Daily Focus Digest** (Markdown) or export **Raw CSV/JSON** for personal archiving.
 

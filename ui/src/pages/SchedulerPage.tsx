@@ -39,7 +39,7 @@ export interface StudyGoal {
   priority?: "high" | "medium" | "low";
 }
 
-const GOALS_STORAGE_KEY = "flowtrack_study_scheduler_goals_v1";
+const GOALS_STORAGE_KEY = "pulseforge_study_scheduler_goals_v1";
 
 function loadStudyGoals(): StudyGoal[] {
   try {
@@ -316,7 +316,7 @@ export function SchedulerPage() {
   // Launch a slot immediately in the Focus Timer
   const handleLaunchInTimer = (task: typeof dailyTimelineTasks[0]) => {
     try {
-      localStorage.setItem("flowtrack_active_task_goal", `${task.subjectName}: ${task.energySlot.tag} (${task.durationMins}m focus)`);
+      localStorage.setItem("pulseforge_active_task_goal", `${task.subjectName}: ${task.energySlot.tag} (${task.durationMins}m focus)`);
     } catch {}
     showToast(`⏱️ Launching ${task.subjectName} session in Focus Timer...`, "info");
     navigate("/timer");
@@ -831,7 +831,7 @@ export function SchedulerPage() {
                   1-Click Schedule Deployment
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  Click <strong>Deploy Schedule</strong> at the top to instantly write all calculated focus blocks into your planned study calendar. FlowTrack will notify you before each block starts!
+                  Click <strong>Deploy Schedule</strong> at the top to instantly write all calculated focus blocks into your planned study calendar. PulseForge will notify you before each block starts!
                 </p>
               </div>
 

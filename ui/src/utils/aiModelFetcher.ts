@@ -9,7 +9,7 @@ export interface FetchedModel {
 export const FALLBACK_MODELS: Record<string, FetchedModel[]> = {
   // ── 100% Free / Generous Free Tiers ──
   local_rules: [
-    { id: "local-rules", name: "FlowTrack Offline Academic Engine (100% Free & Private)" },
+    { id: "local-rules", name: "PulseForge Offline Academic Engine (100% Free & Private)" },
   ],
   groq: [
     { id: "llama-3.3-70b-versatile", name: "Llama 3.3 70B Versatile (100% Free Ultra-Fast)" },
@@ -318,8 +318,8 @@ export async function fetchLiveModels(
         headers["Authorization"] = `Bearer ${apiKey.trim()}`;
       }
       if (provider === "openrouter") {
-        headers["HTTP-Referer"] = "https://flowtrack.pro";
-        headers["X-Title"] = "FlowTrack Pro";
+        headers["HTTP-Referer"] = "https://pulseforge.pro";
+        headers["X-Title"] = "PulseForge";
       }
 
       const res = await universalAiFetch(targetEndpoint, { headers });

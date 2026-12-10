@@ -44,7 +44,7 @@ fn main() {
             let data_dir = app
                 .path()
                 .app_data_dir()
-                .unwrap_or_else(|_| std::env::temp_dir().join("FlowTrackPro"));
+                .unwrap_or_else(|_| std::env::temp_dir().join("PulseForgePro"));
 
             let state = AppState::new(data_dir)
                 .map_err(|e| std::io::Error::other(format!("AppState init failed: {e}")))?;
@@ -55,7 +55,7 @@ fn main() {
             }
 
             background::start_background_services(app.handle(), state);
-            info!("FlowTrack Pro Tauri backend initialized");
+            info!("PulseForge Tauri backend initialized");
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

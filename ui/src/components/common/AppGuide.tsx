@@ -157,7 +157,7 @@ export function AppGuide() {
                 <div>
                   <h2 className="text-2xl font-black text-white flex items-center gap-2">
                     <Sparkles className="w-6 h-6 text-cyan-400" />
-                    FlowTrack Pro Master Hub
+                    PulseForge Master Hub
                   </h2>
                   <p className="text-xs text-indigo-300 font-medium mt-0.5">
                     User Guide, Feature Manual & Direct Support Center
@@ -276,7 +276,7 @@ export function AppGuide() {
                         </div>
                         <h3 className="text-xl font-bold text-white">Message Sent Successfully!</h3>
                         <p className="text-sm text-slate-300 max-w-xs mx-auto">
-                          Thank you for contacting FlowTrack Pro. We will review your message shortly.
+                          Thank you for contacting PulseForge. We will review your message shortly.
                         </p>
                         <button
                           onClick={() => setStatus("")}
@@ -387,7 +387,7 @@ export function AppGuide() {
                 <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
                   <ShieldCheck className="w-4 h-4" /> 100% Encrypted & Private
                 </div>
-                <span>FlowTrack Pro Support</span>
+                <span>PulseForge Support</span>
               </div>
             </motion.div>
           </div>

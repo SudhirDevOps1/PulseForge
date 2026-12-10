@@ -149,7 +149,7 @@ export function AnalyticsPage() {
     // Read real break count from break log if present, else null (untracked)
     let realBreakCount: number | null = null;
     try {
-      const storedBreaks = localStorage.getItem("flowtrack_break_history");
+      const storedBreaks = localStorage.getItem("pulseforge_break_history");
       if (storedBreaks) {
         const parsed = JSON.parse(storedBreaks);
         if (Array.isArray(parsed)) realBreakCount = parsed.length;
@@ -212,7 +212,7 @@ export function AnalyticsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `flowtrack-review-${range}-${new Date().toISOString().split("T")[0]}.md`;
+    a.download = `pulseforge-review-${range}-${new Date().toISOString().split("T")[0]}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };

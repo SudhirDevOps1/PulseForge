@@ -82,7 +82,7 @@ export function StudyReportModal({ isOpen, onClose }: StudyReportModalProps) {
         <div className="sticky top-0 z-30 flex items-center justify-between px-5 py-3 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 print:hidden">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-cyan-400" />
-            <h2 className="text-sm font-bold text-white">FlowTrack Pro Executive Study Report</h2>
+            <h2 className="text-sm font-bold text-white">PulseForge Executive Study Report</h2>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -237,12 +237,12 @@ export function StudyReportModal({ isOpen, onClose }: StudyReportModalProps) {
             {/* Formal Verification Footer */}
             <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-[9px] text-slate-500">
               <div className="flex items-center gap-1 font-semibold text-slate-600">
-                <span>Verified by FlowTrack Pro Engine v{APP_VERSION}</span>
+                <span>Verified by PulseForge Engine v{APP_VERSION}</span>
                 <span>•</span>
                 <span>Self-Hosted & Private</span>
               </div>
               <div className="font-mono text-slate-400">
-                https://github.com/SudhirDevOps1/FlowTrack-Pro
+                https://github.com/SudhirDevOps1/PulseForge
               </div>
             </div>
           </div>

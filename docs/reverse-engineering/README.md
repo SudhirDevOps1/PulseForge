@@ -1,6 +1,8 @@
-# FlowTrack Pro — Rust Reverse-Engineering Documentation Suite
+# PulseForge — Rust Reverse-Engineering Documentation Suite
 
-This directory contains the complete, verified reverse-engineering blueprint for rebuilding **FlowTrack Pro** (`v0.6.0`) in **Rust** with **100% feature, security, and performance parity**.
+This directory contains the reverse-engineering blueprint captured while porting the legacy Electron implementation to **PulseForge** (`v0.6.0`) in **Rust**.
+
+> Historical note: these documents were written during the migration. Some counts in them (for example `67` invoke commands or `179` Vitest tests) are snapshots of the Electron baseline. Current numbers live in [README.md](../README.md) and [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 **Primary Target:** **Tauri 2.x + Rust Core** (7-crate Cargo workspace hosting the React 19 + TypeScript UI in a native WebView).  
 **Secondary Target:** **Pure Rust UI** (`egui` / `dioxus`) reusing the exact same 6 headless Rust core crates.
@@ -28,19 +30,19 @@ This directory contains the complete, verified reverse-engineering blueprint for
    - Attach [ARCHITECTURE.md](./ARCHITECTURE.md) and [DATA_MODEL_AND_STORAGE.md](./DATA_MODEL_AND_STORAGE.md) for Phases 0–4 (core crates, DB, tracker, WakaTime, Discord RPC, Tauri shell).
    - Attach [PRD.md](./PRD.md), [FEATURE_SPEC_MODULES.md](./FEATURE_SPEC_MODULES.md), and [RUST_MIGRATION_AND_TEST_PLAN.md](./RUST_MIGRATION_AND_TEST_PLAN.md) for core algorithms and parity testing.
 2. **Multi-Agent Swarm Rebuild:**
-   - Assign `flowtrack-core` + `flowtrack-db` + `flowtrack-sync` to a Core/Storage worker using [DATA_MODEL_AND_STORAGE.md](./DATA_MODEL_AND_STORAGE.md) and [FEATURE_SPEC_MODULES.md](./FEATURE_SPEC_MODULES.md).
-   - Assign `flowtrack-tracker` + `flowtrack-wakatime` + `flowtrack-rpc` + `flowtrack-desktop` to a Systems/Tauri worker using [ARCHITECTURE.md](./ARCHITECTURE.md).
+   - Assign `pulseforge-core` + `pulseforge-db` + `pulseforge-sync` to a Core/Storage worker using [DATA_MODEL_AND_STORAGE.md](./DATA_MODEL_AND_STORAGE.md) and [FEATURE_SPEC_MODULES.md](./FEATURE_SPEC_MODULES.md).
+   - Assign `pulseforge-tracker` + `pulseforge-wakatime` + `pulseforge-rpc` + `pulseforge-desktop` to a Systems/Tauri worker using [ARCHITECTURE.md](./ARCHITECTURE.md).
    - Assign parity verification to a QA worker using the 27-suite matrix in [RUST_MIGRATION_AND_TEST_PLAN.md](./RUST_MIGRATION_AND_TEST_PLAN.md).
 
 ---
 
 ## 3. Architecture & Parity Summary
 
-| Dimension | Current Baseline (`FlowTrack-Pro` v0.6.0) | Rust Target (`flowtrack-rs`) |
+| Dimension | Legacy Electron baseline (pre-Rust) | PulseForge Rust workspace |
 | :--- | :--- | :--- |
-| **Desktop Shell** | Electron 43 + `preload.js` (67 invoke / 11 listen) | **Tauri 2.x** (`flowtrack-desktop`) with 1:1 `#[tauri::command]` & event parity |
-| **Window & AFK Tracker** | `win-tracker.exe` (`win-tracker.cs`) + `electron.js` Eco-Loop | In-process `windows-rs` (`flowtrack-tracker`), **3.0s / 4.5s / 6.0s** adaptive backoff, **`< 0.5%` idle CPU** |
-| **Storage & Sync** | Dexie v1–v3 (10 tables) + `backend.py` SQLite WAL + Supabase LWW | Unified **SQLite WAL** (`flowtrack-db`), `2,000`-entry `activityLog` cap, **AES-256-GCM / PBKDF2-100k** backups, PostgREST LWW (`flowtrack-sync`) |
-| **Loopback & RPC** | `wakatime-receiver.js` (`127.0.0.1:7777`) + `discord-rpc.js` | `axum` loopback (`flowtrack-wakatime`) with DNS-rebinding guard + native named pipe `\\.\pipe\discord-ipc-0..9` (`flowtrack-rpc`) |
-| **UI & Algorithms** | 22 React 19 pages + 35+ utility modules (`src/`) | Reused React 19 UI in Tauri WebView (or `egui`/`dioxus` via Appendix A) + `flowtrack-core` |
-| **Test Coverage** | 27 Vitest suites (**179 unit & E2E tests**) | `cargo test --workspace` (**179+ mapped parity tests** + `clippy -D warnings`) |
+| **Desktop Shell** | Electron 43 + `preload.js` (67 invoke / 11 listen) | **Tauri 2.x** (`pulseforge-desktop`) with `#[tauri::command]` & event parity |
+| **Window & AFK Tracker** | `win-tracker.exe` (`win-tracker.cs`) + `electron.js` Eco-Loop | In-process `windows-rs` (`pulseforge-tracker`), **3.0s / 4.5s / 6.0s** adaptive backoff, **`< 0.5%` idle CPU** |
+| **Storage & Sync** | Dexie v1–v3 (10 tables) + `backend.py` SQLite WAL + Supabase LWW | Unified **SQLite WAL** (`pulseforge-db`), `2,000`-entry `activityLog` cap, **AES-256-GCM / PBKDF2-100k** backups, PostgREST LWW (`pulseforge-sync`) |
+| **Loopback & RPC** | `wakatime-receiver.js` (`127.0.0.1:7777`) + `discord-rpc.js` | `axum` loopback (`pulseforge-wakatime`) with DNS-rebinding guard + native named pipe `\\.\pipe\discord-ipc-0..9` (`pulseforge-rpc`) |
+| **UI & Algorithms** | 22 React 19 pages + 35+ utility modules (`src/`) | Reused React 19 UI in Tauri WebView (or `egui`/`dioxus` via Appendix A) + `pulseforge-core` |
+| **Test Coverage** | 27 Vitest suites (**179 unit & E2E tests**) at migration time | `cargo test --workspace` (**91 Rust unit tests**) + the UI Vitest suite, gated by `clippy -D warnings` |

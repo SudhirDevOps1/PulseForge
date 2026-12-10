@@ -38,7 +38,7 @@ export function WhiteboardPage() {
               <button
                 onClick={() => navigate("/")}
                 className="p-1.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-700 transition flex items-center gap-1 text-xs font-semibold px-2.5"
-                title="Return to FlowTrack Master Dashboard"
+                title="Return to PulseForge Master Dashboard"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Dashboard</span>
@@ -75,7 +75,7 @@ export function WhiteboardPage() {
       {/* ─── Main Whiteboard Engine Canvas ─── */}
       <div className={`relative flex-1 flex overflow-hidden ${isFullscreen ? "rounded-none border-0 h-full w-full" : "rounded-2xl border border-slate-800"} bg-slate-950`}>
         <FabricWhiteboard
-          storageKey="flowtrack_fabric_whiteboard_desktop_v1"
+          storageKey="pulseforge_fabric_whiteboard_desktop_v1"
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen((prev) => !prev)}
           onExitFullscreen={() => setIsFullscreen(false)}

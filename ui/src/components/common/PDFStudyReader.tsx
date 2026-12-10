@@ -88,7 +88,7 @@ export function PDFStudyReader() {
 
   // Inject Google Fonts dynamic styles for Hindi Fonts rendering support
   useEffect(() => {
-    const linkId = "flowtrack-study-reader-google-fonts";
+    const linkId = "pulseforge-study-reader-google-fonts";
     if (!document.getElementById(linkId)) {
       const link = document.createElement("link");
       link.id = linkId;
@@ -406,7 +406,7 @@ export function PDFStudyReader() {
 
   const handleSendToFlashcards = () => {
     if (!speechText.trim()) return;
-    localStorage.setItem("flowtrack_temp_flashcard_input", speechText);
+    localStorage.setItem("pulseforge_temp_flashcard_input", speechText);
     window.location.hash = "/flashcards";
   };
 
@@ -488,7 +488,7 @@ export function PDFStudyReader() {
         allowTaint: true
       });
       const link = document.createElement("a");
-      link.download = `FlowTrack-StickyNotes-${new Date().toISOString().split("T")[0]}.png`;
+      link.download = `PulseForge-StickyNotes-${new Date().toISOString().split("T")[0]}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
     } catch (err) {

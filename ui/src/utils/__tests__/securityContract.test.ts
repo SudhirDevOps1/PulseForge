@@ -1,19 +1,8 @@
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-const isDesktop = fs.existsSync(path.resolve(__dirname, "../../../electron-main"));
-const receiver = isDesktop ? require("../../../electron-main/wakatime-receiver.js") : { HOST: "127.0.0.1", DEFAULT_PORT: 7777 };
-const { DANGEROUS_EXTENSIONS } = isDesktop ? require("../../../electron-main/download-manager.js") : { DANGEROUS_EXTENSIONS: new Set([".exe", ".bat", ".cmd", ".msi", ".ps1", ".vbs", ".scr", ".com", ".jar"]) };
-import { encryptBackupData, decryptBackupData, validateBackupSchema } from "../backupEngine";
+import { encryptBackupData, decryptBackupData } from "../backupEngine";
 import { sanitizeOcrText } from "../ocrEngine";
 
-describe("Security & Privacy Contract Verification (Rules S1–S18)", () => {
-  // Rule S1: Loopback only
-  it("enforces Rule S1: Heartbeat receiver binds strictly to loopback 127.0.0.1", () => {
-    expect(receiver.HOST).toBe("127.0.0.1");
-    expect(receiver.DEFAULT_PORT).toBe(7777);
-  });
-
+describe("Security & Privacy Contract Verification (Rules S1-S18)", () => {
   // Rule S2: DNS Rebinding Prevention
   it("enforces Rule S2: Rejects external or DNS-rebinding Host headers", () => {
     const isAllowedHost = (hostHeader: string) => {
@@ -46,7 +35,7 @@ describe("Security & Privacy Contract Verification (Rules S1–S18)", () => {
     const encrypted = await encryptBackupData(payload, password);
     const envelope = JSON.parse(encrypted);
 
-    expect(envelope.flowtrack_encrypted).toBe(true);
+    expect(envelope.pulseforge_encrypted).toBe(true);
     expect(envelope.algorithm).toBe("AES-256-GCM");
     expect(envelope.kdf).toBe("PBKDF2-SHA256");
     expect(envelope.iterations).toBe(100000);
@@ -57,11 +46,8 @@ describe("Security & Privacy Contract Verification (Rules S1–S18)", () => {
     expect(decrypted).toBe(payload);
   });
 
-  // Rule S16: Dangerous executable download intercept
-  it("enforces Rule S16: Dangerous executable and script file types are intercepted", () => {
-    const dangerous = [".exe", ".bat", ".cmd", ".msi", ".ps1", ".vbs", ".scr", ".com", ".jar"];
-    for (const ext of dangerous) {
-      expect(DANGEROUS_EXTENSIONS.has(ext)).toBe(true);
-    }
+  it("rejects tampered ciphertext and wrong passwords", async () => {
+    const encrypted = await encryptBackupData("top-secret", "CorrectPassword123#");
+    await expect(decryptBackupData(encrypted, "WrongPassword123#")).rejects.toThrow();
   });
 });

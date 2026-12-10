@@ -25,7 +25,7 @@ function fmtMinutes(seconds: number): string {
 export function generateMarkdownReview(data: ReviewReportData): string {
   const lines: string[] = [];
 
-  lines.push(`# 📊 FlowTrack Pro Productivity Review`);
+  lines.push(`# 📊 PulseForge Productivity Review`);
   lines.push(`**Period:** ${data.dateRange}`);
   lines.push(`**Total Study / Focus Time:** ${fmtMinutes(data.totalStudySeconds)}`);
   if (data.focusScore !== undefined) {
@@ -95,7 +95,7 @@ export function generateMarkdownReview(data: ReviewReportData): string {
   }
 
   lines.push(`---`);
-  lines.push(`*Generated autonomously by FlowTrack Pro.*`);
+  lines.push(`*Generated autonomously by PulseForge.*`);
 
   return lines.join("\n");
 }

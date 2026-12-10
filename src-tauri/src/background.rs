@@ -5,9 +5,9 @@ use serde::Serialize;
 use tauri::{AppHandle, Emitter};
 use tracing::{error, info, warn};
 
-use flowtrack_core::break_engine::BreakDecision;
-use flowtrack_tracker::{NativeSystemSampler, PollState, SystemSampler};
-use flowtrack_wakatime::{
+use pulseforge_core::break_engine::BreakDecision;
+use pulseforge_tracker::{NativeSystemSampler, PollState, SystemSampler};
+use pulseforge_wakatime::{
     bind_loopback, local_query_router, wakatime_router, DEFAULT_LOCAL_QUERY_PORT,
     DEFAULT_WAKATIME_PORT,
 };

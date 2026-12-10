@@ -11,7 +11,7 @@ use serde_json::{json, Value};
 use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_shell::ShellExt;
 
-use flowtrack_core::{
+use pulseforge_core::{
     break_engine::{BreakDecision, BreakEnginePhase, BreakSettings},
     categorizer::{classify_application, is_safe_http_url, AppCategory},
     crypto::{decrypt_backup, encrypt_backup, EncryptedBackupEnvelope},
@@ -22,17 +22,17 @@ use flowtrack_core::{
     regex_categorizer::RegexRule,
     sm2::{review_card, ReviewGrade, SM2CardData, ScheduleOptions},
 };
-use flowtrack_db::{
+use pulseforge_db::{
     ActivityLogRecord, ExamRecord, FlashcardRecord, MindMapRecord, NoteRecord, SearchHit,
     SessionRecord, SubjectRecord, TaskRecord, WhiteboardRecord,
 };
-use flowtrack_rpc::{DiscordRpcClient, RichPresenceActivity};
-use flowtrack_sync::{SupabaseClient, SupabaseConfig, TombstoneEntry};
-use flowtrack_tracker::{
+use pulseforge_rpc::{DiscordRpcClient, RichPresenceActivity};
+use pulseforge_sync::{SupabaseClient, SupabaseConfig, TombstoneEntry};
+use pulseforge_tracker::{
     evaluate_strict_block as core_evaluate_strict_block, scan_local_git_commits, ActiveWindowInfo,
     BlockDecision, GitCommitEntry, NativeSystemSampler, PollState, StrictBlockRule, SystemSampler,
 };
-use flowtrack_wakatime::{HeartbeatInput, HeartbeatRecord, WakatimeConfig};
+use pulseforge_wakatime::{HeartbeatInput, HeartbeatRecord, WakatimeConfig};
 
 use crate::state::{
     AppState, BlockRule, BlockRulesState, DiscordSettings, WebviewActivityInfo,
@@ -424,8 +424,8 @@ pub fn get_active_window(state: State<'_, AppState>) -> Result<ActiveWindowInfo,
         .map_err(|e| e.to_string())?;
     if let Ok(guard) = state.webview_activity.read() {
         if let Some(wv) = guard.as_ref() {
-            if info.process.eq_ignore_ascii_case("flowtrack")
-                || info.process.eq_ignore_ascii_case("flowtrackpro")
+            if info.process.eq_ignore_ascii_case("pulseforge")
+                || info.process.eq_ignore_ascii_case("pulseforgepro")
             {
                 info.title = format!("{} - {}", wv.domain, wv.title);
             }
@@ -687,10 +687,10 @@ pub fn heartbeat_set_config(
 #[tauri::command]
 pub fn send_test_heartbeat(state: State<'_, AppState>) -> Result<Value, String> {
     let input = HeartbeatInput {
-        entity: "flowtrack://diagnostic-test".to_string(),
+        entity: "pulseforge://diagnostic-test".to_string(),
         r#type: Some("app".to_string()),
         time: None,
-        project: Some("FlowTrack Pro".to_string()),
+        project: Some("PulseForge".to_string()),
         branch: Some("main".to_string()),
         language: Some("Rust".to_string()),
         category: Some("coding".to_string()),
@@ -698,17 +698,17 @@ pub fn send_test_heartbeat(state: State<'_, AppState>) -> Result<Value, String> 
         lines: None,
         lineno: None,
         cursorpos: None,
-        editor: Some("FlowTrack Diagnostic".to_string()),
+        editor: Some("PulseForge Diagnostic".to_string()),
         machine_name: Some("localhost".to_string()),
     };
     let rec = state
         .wakatime
-        .record_heartbeat(input, "FlowTrack/0.6.0")
+        .record_heartbeat(input, "PulseForge/0.6.0")
         .ok_or_else(|| "heartbeat was deduplicated or ignored".to_string())?;
     Ok(json!({ "ok": true, "heartbeat": rec }))
 }
 
-/// Builds the `.wakatime.cfg` INI content pointing to the local FlowTrack loopback receiver.
+/// Builds the `.wakatime.cfg` INI content pointing to the local PulseForge loopback receiver.
 pub fn build_wakatime_cfg_content(existing: Option<&str>, port: u16, api_key: &str) -> String {
     let target_url = format!("http://127.0.0.1:{port}/api/v1");
     let mut lines: Vec<String> = existing
@@ -769,10 +769,10 @@ pub fn auto_configure_wakatime_cfg(state: State<'_, AppState>) -> Result<Value, 
         .ok_or_else(|| "could not resolve user home directory".to_string())?;
     let cfg_path = home.join(".wakatime.cfg");
     let port = match state.wakatime_port.load(Ordering::Relaxed) {
-        0 => flowtrack_wakatime::DEFAULT_WAKATIME_PORT,
+        0 => pulseforge_wakatime::DEFAULT_WAKATIME_PORT,
         p => p,
     };
-    let written = write_wakatime_cfg_at(&cfg_path, port, "flowtrack-local")?;
+    let written = write_wakatime_cfg_at(&cfg_path, port, "pulseforge-local")?;
     Ok(json!({ "ok": true, "path": written, "apiUrl": format!("http://127.0.0.1:{port}/api/v1") }))
 }
 
@@ -1441,7 +1441,7 @@ fn extract_domain_from_url(raw: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use flowtrack_tracker::ActivitySegment;
+    use pulseforge_tracker::ActivitySegment;
 
     #[test]
     fn app_state_initializes_in_memory_and_persists_settings() {
@@ -1475,7 +1475,7 @@ mod tests {
         let state = AppState::new_in_memory().expect("in-memory AppState");
         let seg = ActivitySegment {
             process: "Code".to_string(),
-            title: "commands.rs - FlowTrack-Pro".to_string(),
+            title: "commands.rs - PulseForge".to_string(),
             start_ms: 1_700_000_000_000,
             end_ms: 1_700_000_060_000,
             is_afk: false,
@@ -1529,7 +1529,7 @@ mod tests {
 
         let envelope =
             export_encrypted_backup_with_state(&state, "correct-horse-battery-staple").unwrap();
-        assert!(envelope.flowtrack_encrypted);
+        assert!(envelope.pulseforge_encrypted);
         assert_eq!(envelope.algorithm, "AES-256-GCM");
 
         // Wrong passphrase must fail
@@ -1551,10 +1551,10 @@ mod tests {
 
     #[test]
     fn wakatime_cfg_builder_creates_and_updates_ini_cleanly() {
-        let created = build_wakatime_cfg_content(None, 7777, "flowtrack-local");
+        let created = build_wakatime_cfg_content(None, 7777, "pulseforge-local");
         assert!(created.contains("[settings]"));
         assert!(created.contains("api_url = http://127.0.0.1:7777/api/v1"));
-        assert!(created.contains("api_key = flowtrack-local"));
+        assert!(created.contains("api_key = pulseforge-local"));
 
         let existing = "[settings]\ndebug = false\napi_url = https://wakatime.com/api/v1\n";
         let updated = build_wakatime_cfg_content(Some(existing), 7778, "custom-key");
@@ -1566,7 +1566,7 @@ mod tests {
 
     #[test]
     fn validate_external_url_blocks_dangerous_schemes_and_private_ips() {
-        assert!(validate_external_url("https://github.com/flowtrack").is_ok());
+        assert!(validate_external_url("https://github.com/pulseforge").is_ok());
         assert!(validate_external_url("http://example.com/docs").is_ok());
         assert!(validate_external_url("javascript:alert(1)").is_err());
         assert!(validate_external_url("file:///C:/Windows/win.ini").is_err());

@@ -96,7 +96,7 @@ export function TimerPage() {
   // Check for task hand-off from TodayTasksPage
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("flowtrack_timer_task_hand_off");
+      const raw = localStorage.getItem("pulseforge_timer_task_hand_off");
       if (raw) {
         const data = JSON.parse(raw);
         if (data && data.title) {
@@ -391,7 +391,7 @@ export function TimerPage() {
 
             {/* Zen Footer */}
             <div className="text-center text-xs text-slate-500 w-full max-w-md mx-auto">
-              <span>FlowTrack Pro • Distraction-free Study Session</span>
+              <span>PulseForge • Distraction-free Study Session</span>
             </div>
           </motion.div>
         )}
@@ -554,7 +554,7 @@ export function TimerPage() {
                   ✏️ Edit Block
                 </button>
                 <FloatingTimer
-                  subject={activeSubject?.name ?? "FlowTrack"}
+                  subject={activeSubject?.name ?? "PulseForge"}
                   elapsed={elapsedSeconds}
                   remaining={remainingSeconds}
                   progress={progress}
@@ -608,7 +608,7 @@ export function TimerPage() {
                 <p className="text-xs uppercase font-bold tracking-[0.24em] text-cyan-400">⏱️ Precision Study Timer</p>
                 <h2 className="mt-2 text-2xl font-bold text-white md:text-3xl">Ready for your next deep focus block?</h2>
                 <p className="mt-2 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Choose a quick focus preset above or click <strong>Start</strong> on any scheduled session below. FlowTrack automatically tracks actual seconds, supports background audio, and keeps strict idle detection active.
+                  Choose a quick focus preset above or click <strong>Start</strong> on any scheduled session below. PulseForge automatically tracks actual seconds, supports background audio, and keeps strict idle detection active.
                 </p>
               </div>
 

@@ -113,7 +113,7 @@ export function StudyNotesBoardPage() {
   // ─── Real Notepad Multiple Docs State ─────────────────────────────────────
   const [notepadDocs, setNotepadDocs] = useState<NotepadDoc[]>(() => {
     try {
-      const saved = localStorage.getItem("flowtrack_notepad_docs_v2");
+      const saved = localStorage.getItem("pulseforge_notepad_docs_v2");
       if (saved) return JSON.parse(saved);
     } catch { /* fallback */ }
     return DEFAULT_NOTEPAD_DOCS;
@@ -211,7 +211,7 @@ export function StudyNotesBoardPage() {
   // Sync Notepad Documents
   useEffect(() => {
     try {
-      localStorage.setItem("flowtrack_notepad_docs_v2", JSON.stringify(notepadDocs));
+      localStorage.setItem("pulseforge_notepad_docs_v2", JSON.stringify(notepadDocs));
     } catch { /* quota safe */ }
   }, [notepadDocs]);
 
@@ -676,7 +676,7 @@ export function StudyNotesBoardPage() {
 
     try {
       showToast("Generating high-resolution board PNG...", "info");
-      const safeFileName = `FlowTrack_Board_${new Date().toISOString().split("T")[0]}.png`;
+      const safeFileName = `PulseForge_Board_${new Date().toISOString().split("T")[0]}.png`;
 
       // Method 1: Attempt html2canvas capture on target container
       const target = boardContainerRef.current || notesContainerRef.current;
@@ -726,7 +726,7 @@ export function StudyNotesBoardPage() {
       // Header Banner
       ctx.fillStyle = "#A855F7";
       ctx.font = "bold 15px sans-serif";
-      ctx.fillText("FLOWTRACK PRO • STUDY NOTES BOARD", padding, padding + 15);
+      ctx.fillText("PULSEFORGE • STUDY NOTES BOARD", padding, padding + 15);
       ctx.fillStyle = "#64748B";
       ctx.font = "11px sans-serif";
       ctx.fillText(`Exported on ${new Date().toLocaleDateString()} • ${stickyNotes.length} Synchronized Study Notes`, padding, padding + 35);

@@ -209,7 +209,7 @@ export function DownloadModal({ isOpen, onClose, sessions, subjects }: DownloadM
               {/* Info Box */}
               <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-white/5 text-xs text-slate-400 flex items-center justify-between">
                 <span>🔒 100% Client-Side Export • No server uploads</span>
-                <span className="text-[10px] font-bold text-slate-500">FlowTrack Pro Engine</span>
+                <span className="text-[10px] font-bold text-slate-500">PulseForge Engine</span>
               </div>
             </div>
 

@@ -25,7 +25,7 @@ export function EnterpriseUpdateModal() {
   const [newVersion, setNewVersion] = useState<string | null>(null);
   const [releaseNotes, setReleaseNotes] = useState<string>("");
   const [releaseName, setReleaseName] = useState<string>("");
-  const [releaseUrl, setReleaseUrl] = useState<string>("https://github.com/SudhirDevOps1/FlowTrack-Pro/releases/latest");
+  const [releaseUrl, setReleaseUrl] = useState<string>("https://github.com/SudhirDevOps1/PulseForge/releases/latest");
   const [updateStatus, setUpdateStatus] = useState<"idle" | "checking" | "available" | "downloading" | "downloaded" | "error" | "not-available">("idle");
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,7 +37,7 @@ export function EnterpriseUpdateModal() {
   // Check GitHub API as standard or fallback for full changelog notes
   const fetchGitHubChangelog = useCallback(async (targetTag?: string) => {
     try {
-      const res = await fetch("https://api.github.com/repos/SudhirDevOps1/FlowTrack-Pro/releases/latest");
+      const res = await fetch("https://api.github.com/repos/SudhirDevOps1/PulseForge/releases/latest");
       if (res.ok) {
         const data = await res.json();
         const tag = (data.tag_name || "").replace(/^v/, "");
@@ -114,7 +114,7 @@ export function EnterpriseUpdateModal() {
         if (data.status === "available" || data.status === "downloaded") {
           setIsPillVisible(true);
           // Check snooze settings before popping up modal
-          const snoozeUntil = localStorage.getItem("flowtrack_update_snooze_until");
+          const snoozeUntil = localStorage.getItem("pulseforge_update_snooze_until");
           const isSnoozed = snoozeUntil && Date.now() < Number(snoozeUntil);
           if (!isSnoozed && data.status === "downloaded") {
             setIsModalOpen(true);
@@ -160,7 +160,7 @@ export function EnterpriseUpdateModal() {
 
   const handleSnooze = () => {
     // Snooze for 12 hours so it doesn't interrupt deep study work
-    localStorage.setItem("flowtrack_update_snooze_until", String(Date.now() + 12 * 60 * 60 * 1000));
+    localStorage.setItem("pulseforge_update_snooze_until", String(Date.now() + 12 * 60 * 60 * 1000));
     setIsModalOpen(false);
   };
 
@@ -226,7 +226,7 @@ export function EnterpriseUpdateModal() {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    {releaseName || `FlowTrack Pro v${newVersion || "Update"}`}
+                    {releaseName || `PulseForge v${newVersion || "Update"}`}
                     <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                       New Version
                     </span>
@@ -256,7 +256,7 @@ export function EnterpriseUpdateModal() {
                     100% Zero Data Loss Guarantee
                   </h4>
                   <p className="text-emerald-200/80 text-[11px] leading-normal">
-                    All your study sessions, timer tracking, streaks, flashcards, notes, and local files in <code className="bg-emerald-900/40 px-1 py-0.5 rounded text-emerald-100 font-mono">%APPDATA%/FlowTrackPro</code> remain safe, encrypted, and completely untouched.
+                    All your study sessions, timer tracking, streaks, flashcards, notes, and local files in <code className="bg-emerald-900/40 px-1 py-0.5 rounded text-emerald-100 font-mono">%APPDATA%/PulseForgePro</code> remain safe, encrypted, and completely untouched.
                   </p>
                 </div>
               </div>

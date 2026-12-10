@@ -5,7 +5,7 @@ use tauri::{
 };
 
 /// Stable tray icon identifier used across setup and live status updates.
-pub const TRAY_ID: &str = "flowtrack-tray";
+pub const TRAY_ID: &str = "pulseforge-tray";
 
 /// Default tray tooltip/title when no timer or break countdown is active.
 pub const DEFAULT_TRAY_LABEL: &str = "PulseForge";

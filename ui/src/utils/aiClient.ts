@@ -150,7 +150,7 @@ export interface AIResponse {
 export type AIIntent = "text" | "markdown" | "mermaid";
 
 /**
- * Universal Unified AI Client for FlowTrack Pro.
+ * Universal Unified AI Client for PulseForge.
  * Automatically utilizes the user's active API key and provider configuration
  * saved in the centralized Zustand store.
  * Supports: Gemini, Groq, Mistral, Cerebras, OpenAI, xAI Grok, Ollama, and Local Fallback.
@@ -167,7 +167,7 @@ export async function callUnifiedAI(
   const ollamaUrl = aiConfig?.ollamaUrl || "http://localhost:11434";
   const customEndpoint = aiConfig?.customProvider?.endpoint || "";
 
-  const defaultSys = systemPrompt || "You are FlowTrack Pro's academic and technical AI tutor. Provide concise, clear, and highly educational explanations.";
+  const defaultSys = systemPrompt || "You are PulseForge's academic and technical AI tutor. Provide concise, clear, and highly educational explanations.";
 
   // 1. Google Gemini API
   if (provider === "gemini") {
@@ -271,8 +271,8 @@ export async function callUnifiedAI(
         headers["Authorization"] = `Bearer ${apiKey}`;
       }
       if (provider === "openrouter") {
-        headers["HTTP-Referer"] = "https://flowtrack.pro";
-        headers["X-Title"] = "FlowTrack Pro";
+        headers["HTTP-Referer"] = "https://pulseforge.pro";
+        headers["X-Title"] = "PulseForge";
       }
 
       const res = await universalAiFetch(endpoint, {

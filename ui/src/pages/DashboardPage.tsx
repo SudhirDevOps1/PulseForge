@@ -401,7 +401,7 @@ export function DashboardPage() {
           <div>
             <h3 className="font-bold text-sm text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span>FlowTrack Study & Knowledge Suite Launchpad</span>
+              <span>PulseForge Study & Knowledge Suite Launchpad</span>
             </h3>
             <p className="text-[11px] text-slate-400 mt-0.5">
               Instant access to study timers, Markdown & Mermaid notes, spaced repetition flashcards, and developer telemetry.
@@ -493,12 +493,12 @@ export function DashboardPage() {
             Want Native App & Browser Tab Blocker + PiP Floating Timer?
           </p>
           <p className="text-xs text-slate-400">
-            Download FlowTrack Pro for Windows, Mac & Linux for 100% offline background activity tracking.
+            Download PulseForge for Windows, Mac & Linux for 100% offline background activity tracking.
           </p>
         </div>
 
         <a
-          href="https://github.com/SudhirDevOps1/FlowTrack-Pro/releases/latest"
+          href="https://github.com/SudhirDevOps1/PulseForge/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
           className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white text-xs font-bold shadow-lg shadow-purple-500/25 active:scale-95 transition-all text-center shrink-0"

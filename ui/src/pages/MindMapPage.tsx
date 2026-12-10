@@ -44,7 +44,7 @@ export interface MindMapDeckItem {
   updatedAt: string;
 }
 
-const DECK_STORAGE_KEY = "flowtrack_mindmap_decks_v2";
+const DECK_STORAGE_KEY = "pulseforge_mindmap_decks_v2";
 
 export function calculateEdgePath(
   startX: number,

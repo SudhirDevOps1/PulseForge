@@ -72,7 +72,7 @@ export function PipStandalonePage() {
       >
         <div className="flex items-center gap-2 text-[11px] text-slate-300 font-medium">
           <MonitorSmartphone size={12} className="text-slate-400" />
-          <span>flowtrack-desktop</span>
+          <span>pulseforge-desktop</span>
         </div>
         <div className="flex items-center gap-3">
           <button
@@ -98,7 +98,7 @@ export function PipStandalonePage() {
       <div className="flex justify-between items-start pt-2">
         <div className="flex-1 min-w-0 pr-2">
           <div className="text-[11px] tracking-[0.18em] uppercase text-indigo-300 font-bold">
-            FLOWTRACK
+            PULSEFORGE
           </div>
           <div className="text-xl font-bold mt-1 text-white truncate">
             {syncedState.subjectName}

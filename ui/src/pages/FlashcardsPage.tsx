@@ -31,7 +31,7 @@ export interface Flashcard {
   nextReviewAt?: string;
 }
 
-const STORAGE_KEY = "flowtrack_flashcards_v1";
+const STORAGE_KEY = "pulseforge_flashcards_v1";
 
 const STARTER_CARDS_DATA = [
   {
@@ -196,11 +196,11 @@ export function FlashcardsPage() {
 
   // Load temp AI note input from OCR Study Reader redirection
   useEffect(() => {
-    const tempInput = localStorage.getItem("flowtrack_temp_flashcard_input");
+    const tempInput = localStorage.getItem("pulseforge_temp_flashcard_input");
     if (tempInput) {
       setAiNoteInput(tempInput);
       setActiveTab("create");
-      localStorage.removeItem("flowtrack_temp_flashcard_input");
+      localStorage.removeItem("pulseforge_temp_flashcard_input");
     }
   }, []);
 
@@ -419,7 +419,7 @@ Format:
 Notes:
 ${aiNoteInput}`;
 
-      const sysPrompt = "You are FlowTrack Pro's academic AI assistant. Generate clear, high-yield study flashcards formatted strictly as a JSON array of objects with 'front' and 'back' fields.";
+      const sysPrompt = "You are PulseForge's academic AI assistant. Generate clear, high-yield study flashcards formatted strictly as a JSON array of objects with 'front' and 'back' fields.";
       
       const aiRes = await callUnifiedAI(userPrompt, sysPrompt);
       if (aiRes.success && aiRes.text) {
@@ -1185,7 +1185,7 @@ ${aiNoteInput}`;
               <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Deterministic Fuzzing:</strong> FlowTrack Pro introduces subtle $\pm 5\%$ fuzzing for long review intervals to prevent all cards from landing on the exact same review day.
+                  <strong>Deterministic Fuzzing:</strong> PulseForge introduces subtle $\pm 5\%$ fuzzing for long review intervals to prevent all cards from landing on the exact same review day.
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-start gap-2">

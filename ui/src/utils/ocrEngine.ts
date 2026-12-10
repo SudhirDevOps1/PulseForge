@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import type { OcrEntry } from "@/types/models";
 
-const OCR_ENABLED_KEY = "flowtrack_ocr_enabled";
+const OCR_ENABLED_KEY = "pulseforge_ocr_enabled";
 
 /**
  * Checks whether the user has explicitly opted into local OCR indexing (Rule S4).

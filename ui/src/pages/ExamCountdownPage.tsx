@@ -37,7 +37,7 @@ interface Exam {
 }
 
 // ─── Local storage key ────────────────────────────────────────────────────────
-const EXAMS_KEY = "flowtrack_exams_v1";
+const EXAMS_KEY = "pulseforge_exams_v1";
 
 function loadExams(): Exam[] {
   try {
@@ -130,7 +130,7 @@ function CountdownCard({ exam, subjectName, subjectColor, onDelete }: {
       ? `✅ Completed Exam: ${exam.name} (${format(new Date(exam.date), "d MMM yyyy")})`
       : `📅 ${exam.name} countdown: ${days}d ${hours}h ${minutes}m remaining!`;
     if (navigator.share) {
-      void navigator.share({ title: "FlowTrack Exam Countdown", text: msg });
+      void navigator.share({ title: "PulseForge Exam Countdown", text: msg });
     } else {
       void navigator.clipboard.writeText(msg);
       alert("Countdown copied to clipboard!");

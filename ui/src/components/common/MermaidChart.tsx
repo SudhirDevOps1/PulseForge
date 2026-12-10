@@ -17,7 +17,7 @@ export function MermaidChart({ chart, className = "" }: MermaidChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const rawId = useId();
-  const componentId = `flowtrack-mermaid-${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const componentId = `pulseforge-mermaid-${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
 
   useEffect(() => {
     let isMounted = true;
@@ -134,7 +134,7 @@ export function MermaidChart({ chart, className = "" }: MermaidChartProps) {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300">
-            FlowTrack Mermaid Vector Diagram
+            PulseForge Mermaid Vector Diagram
           </span>
         </div>
 

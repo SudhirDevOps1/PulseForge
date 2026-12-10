@@ -1,5 +1,5 @@
 /**
- * FlowTrack Pro - Centralized Version & Release Configuration
+ * PulseForge - Centralized Version & Release Configuration
  * 
  * SINGLE SOURCE OF TRUTH:
  * Updating APP_VERSION here automatically updates:
@@ -10,10 +10,10 @@
  *  - System Guide release badges
  */
 
-export const APP_VERSION = "0.5.0";
-export const APP_NAME = "FlowTrack Pro";
+export const APP_VERSION = "0.6.0";
+export const APP_NAME = "PulseForge";
 export const APP_EDITION = "2026 Enterprise Edition";
-export const APP_RELEASE_DATE = "2026-11-05";
+export const APP_RELEASE_DATE = "2026-12-10";
 
 export interface ChangelogHighlight {
   icon: string;
@@ -34,7 +34,7 @@ export const CURRENT_CHANGELOG: VersionChangelog = {
   version: APP_VERSION,
   releaseDate: APP_RELEASE_DATE,
   badge: `Shipped: v${APP_VERSION}`,
-  title: `What's New in FlowTrack Pro v${APP_VERSION}!`,
+  title: `What's New in PulseForge v${APP_VERSION}!`,
   description: "Explore the latest premium features, low-RAM optimizations, and security updates added to your tracker.",
   highlights: [
     {
@@ -83,7 +83,7 @@ export const CURRENT_CHANGELOG: VersionChangelog = {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 export function getChangelogStorageKey(version = APP_VERSION): string {
-  return `flowtrack_changelog_v${version}`;
+  return `pulseforge_changelog_v${version}`;
 }
 
 export function hasSeenCurrentChangelog(): boolean {

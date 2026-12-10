@@ -19,7 +19,7 @@ export function WeeklyReviewModal() {
     const isFriday = today.getDay() === 5;
     const isEvening = today.getHours() >= 17; // 5:00 PM or later
     
-    const hasReviewedThisWeek = localStorage.getItem("flowtrack_weekly_review_done");
+    const hasReviewedThisWeek = localStorage.getItem("pulseforge_weekly_review_done");
     const currentWeekYear = `${today.getFullYear()}-w${Math.ceil(today.getDate() / 7)}`;
 
     if (isFriday && isEvening && hasReviewedThisWeek !== currentWeekYear) {
@@ -64,11 +64,11 @@ export function WeeklyReviewModal() {
   const handleSaveReview = () => {
     const today = new Date();
     const currentWeekYear = `${today.getFullYear()}-w${Math.ceil(today.getDate() / 7)}`;
-    localStorage.setItem("flowtrack_weekly_review_done", currentWeekYear);
+    localStorage.setItem("pulseforge_weekly_review_done", currentWeekYear);
     
     // Save reflection values
-    localStorage.setItem(`flowtrack_reflection_${currentWeekYear}`, reflection);
-    localStorage.setItem(`flowtrack_priority_${currentWeekYear}`, priority);
+    localStorage.setItem(`pulseforge_reflection_${currentWeekYear}`, reflection);
+    localStorage.setItem(`pulseforge_priority_${currentWeekYear}`, priority);
 
     setIsOpen(false);
     alert("📝 Weekly review saved successfully! Keep building consistent study habits.");

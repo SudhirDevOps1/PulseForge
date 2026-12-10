@@ -25,7 +25,7 @@ export function TodayTasksPage() {
 
   // View & Filter States
   const [viewMode, setViewMode] = useState<"list" | "matrix">(() => {
-    return (localStorage.getItem("flowtrack_tasks_view_mode") as "list" | "matrix") || "list";
+    return (localStorage.getItem("pulseforge_tasks_view_mode") as "list" | "matrix") || "list";
   });
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>("all");
@@ -47,7 +47,7 @@ export function TodayTasksPage() {
   // Eisenhower Quadrants State
   const [quadrants, setQuadrants] = useState<Record<string, string>>(() => {
     try {
-      const saved = localStorage.getItem("flowtrack_eisenhower_quadrants");
+      const saved = localStorage.getItem("pulseforge_eisenhower_quadrants");
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -73,8 +73,8 @@ export function TodayTasksPage() {
     const handleDataImported = () => {
       void loadTasks();
     };
-    window.addEventListener("flowtrack_data_imported", handleDataImported);
-    return () => window.removeEventListener("flowtrack_data_imported", handleDataImported);
+    window.addEventListener("pulseforge_data_imported", handleDataImported);
+    return () => window.removeEventListener("pulseforge_data_imported", handleDataImported);
   }, []);
 
   // Keyboard shortcut: '/' focuses search input
@@ -91,14 +91,14 @@ export function TodayTasksPage() {
 
   const handleToggleViewMode = (mode: "list" | "matrix") => {
     setViewMode(mode);
-    localStorage.setItem("flowtrack_tasks_view_mode", mode);
+    localStorage.setItem("pulseforge_tasks_view_mode", mode);
   };
 
   const handleUpdateQuadrant = (itemId: string, quad: string) => {
     const next = { ...quadrants, [itemId]: quad };
     setQuadrants(next);
     try {
-      localStorage.setItem("flowtrack_eisenhower_quadrants", JSON.stringify(next));
+      localStorage.setItem("pulseforge_eisenhower_quadrants", JSON.stringify(next));
     } catch {}
   };
 
@@ -171,7 +171,7 @@ export function TodayTasksPage() {
   // Hand off task to focus timer
   const handleHandOffToTimer = (task: Task) => {
     try {
-      localStorage.setItem("flowtrack_timer_task_hand_off", JSON.stringify({
+      localStorage.setItem("pulseforge_timer_task_hand_off", JSON.stringify({
         taskId: task.id,
         title: task.title,
         subjectId: task.subjectId,

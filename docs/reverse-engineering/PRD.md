@@ -1,14 +1,14 @@
-# FlowTrack Pro — Product Requirements Document (PRD) for Rust Rebuild
+# PulseForge — Product Requirements Document (PRD) for Rust Rebuild
 
 > **Target Architecture**: Tauri 2.x + Rust Core (primary), with pure-Rust UI (`egui` / `dioxus`) parity notes.  
-> **Source Baseline**: `desktop-app/src/pages/` (22 pages) & `desktop-app/src/utils/` (35+ modules) at `d:\coding project\FlowTrack-Pro`.
+> **Source Baseline**: `desktop-app/src/pages/` (22 pages) & `desktop-app/src/utils/` (35+ modules) at `d:\coding project\PulseForge`.
 
 ---
 
 ## 1. Product Vision & Target Users
 
 ### 1.1 Product Vision
-FlowTrack Pro is a **local-first, privacy-preserving study and developer productivity suite** that unifies automated window/IDE activity tracking, Pomodoro & ultradian focus timing, distraction blocking, spaced-repetition flashcards, infinite visual thinking (Whiteboard, MindMap, Sticky Notes), PDF/OCR study reading, and multi-provider AI tutoring in a single lightweight desktop application.
+PulseForge is a **local-first, privacy-preserving study and developer productivity suite** that unifies automated window/IDE activity tracking, Pomodoro & ultradian focus timing, distraction blocking, spaced-repetition flashcards, infinite visual thinking (Whiteboard, MindMap, Sticky Notes), PDF/OCR study reading, and multi-provider AI tutoring in a single lightweight desktop application.
 
 ### 1.2 Target Users
 1. **Competitive Exam & University Students** (e.g., JEE, NEET, UPSC, CS/Engineering): Need exam countdowns, SM-2 spaced repetition flashcards, Cornell/Feynman study boards, PDF OCR extraction, and distraction blocking.
@@ -49,7 +49,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
   - Live `TimerDisplay` with elapsed/remaining time, progress bar, Play/Pause/Stop controls, and `FloatingTimer`.
   - `PomodoroTimer` mode toggle (`pomodoroMode`) and `Strict Focus Mode` (`useInactivityDetector` auto-pause on AFK).
   - `AmbiencePlayer` (binaural beats, pink noise soundscapes, deep space drone) and `MediaSandbox` (safe YouTube/local media embedding).
-  - Task handoff from `TodayTasksPage` via `flowtrack_timer_task_hand_off` localStorage key, extracting `goalHeadline` and `goalNotes`.
+  - Task handoff from `TodayTasksPage` via `pulseforge_timer_task_hand_off` localStorage key, extracting `goalHeadline` and `goalNotes`.
   - Session management: `SessionForm`, `SessionEditor`, `cloneSession`, `moveSessionToNextDay`, and filterable (`all` | `planned` | `completed` | `in_progress`) + scoped (`today` | `all`) session list.
   - Global keyboard shortcuts (disabled when focus is in `INPUT`/`TEXTAREA`/`SELECT`): `Space` (Play/Pause), `F` (Zen Mode), `Esc` (exit Zen Mode).
 - **Acceptance Criteria**:
@@ -60,7 +60,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 - **Purpose**: Minimalist floating desktop timer overlay synchronized in real time with the main window.
 - **Functional Requirements**:
   - Frameless draggable window (`WebkitAppRegion: "drag"`) with hover-revealed titlebar containing **Back to Tab** (`focus-main-window`) and **Close** (`open-pip-window` `{ action: "close" }`) non-draggable buttons.
-  - Displays `FLOWTRACK` header, active `subjectName`, live ticking wall clock (`EEE, MMM d, hh:mm:ss a`), monospace `elapsed` time, `remaining` time, percentage, and gradient progress bar.
+  - Displays `PULSEFORGE` header, active `subjectName`, live ticking wall clock (`EEE, MMM d, hh:mm:ss a`), monospace `elapsed` time, `remaining` time, percentage, and gradient progress bar.
   - Requests initial state on mount (`request-timer-sync`) and subscribes to `timer-state-updated`.
 - **Acceptance Criteria**:
   - Updates within `< 1s` of main timer state changes; window controls remain clickable without triggering window drag.
@@ -68,12 +68,12 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 ### 3.4 `TodayTasksPage.tsx` — Daily Task Manager & Eisenhower Matrix
 - **Purpose**: Manage today's planned study sessions and custom tasks in either List view or 4-quadrant Eisenhower Matrix view.
 - **Functional Requirements**:
-  - Dual view mode (`list` | `matrix`) persisted in `flowtrack_tasks_view_mode`, with Eisenhower quadrant assignments persisted in `flowtrack_eisenhower_quadrants`.
+  - Dual view mode (`list` | `matrix`) persisted in `pulseforge_tasks_view_mode`, with Eisenhower quadrant assignments persisted in `pulseforge_eisenhower_quadrants`.
   - CRUD for custom `Task` records stored in Dexie `db.tasks` (title, estimated minutes, subject, priority `low` | `medium` | `high`, inline editing, completion toggle).
   - Search (`/` keyboard shortcut focuses search input) and multi-axis filters (subject, status `all` | `active` | `planned` | `completed`, priority `all` | `high` | `medium` | `low`).
-  - 1-click **Start Focus** handoff to `TimerPage` via `flowtrack_timer_task_hand_off`.
+  - 1-click **Start Focus** handoff to `TimerPage` via `pulseforge_timer_task_hand_off`.
 - **Acceptance Criteria**:
-  - Pressing `/` outside inputs focuses search; task mutations persist to local DB and reload on `flowtrack_data_imported`.
+  - Pressing `/` outside inputs focuses search; task mutations persist to local DB and reload on `pulseforge_data_imported`.
 
 ### 3.5 `SubjectsPage.tsx` — Subject & Goal Customization
 - **Purpose**: Create, edit, and delete study subjects with custom colors, emojis, weekly hour targets, and resource URLs.
@@ -98,7 +98,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 ### 3.7 `SchedulerPage.tsx` — Automated Study Scheduler & Recovery Planner
 - **Purpose**: Goal-driven study schedule generator with deadline tracking and behind-schedule recovery pacing.
 - **Functional Requirements**:
-  - Manage `StudyGoal` items (`flowtrack_study_scheduler_goals_v1`) linking `subjectId`, `targetDate`, `totalHoursTarget`, and `priority`.
+  - Manage `StudyGoal` items (`pulseforge_study_scheduler_goals_v1`) linking `subjectId`, `targetDate`, `totalHoursTarget`, and `priority`.
   - Automatically syncs `completedHours` from completed `sessions` in the store.
   - Quick presets (hours + days from now) and 3 tabs: `timeline`, `goals`, `analytics`.
   - Recovery pace modes (`smooth` vs `sprint`) and 1-click creation of planned `StudySession` blocks (`createSession`).
@@ -108,7 +108,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 ### 3.8 `ExamCountdownPage.tsx` — Live Exam Countdowns
 - **Purpose**: High-urgency countdown cards for upcoming exams with color-coded risk tiers.
 - **Functional Requirements**:
-  - CRUD for `Exam` records (`flowtrack_exams_v1`: `id`, `name`, `subjectId`, `date`, `notes`, `createdAt`).
+  - CRUD for `Exam` records (`pulseforge_exams_v1`: `id`, `name`, `subjectId`, `date`, `notes`, `createdAt`).
   - Live 1-second ticking countdown (`days`, `hours`, `minutes`, `seconds`).
   - Urgency classification (`getUrgency`): `critical` (`<= 3` days, rose), `warning` (`<= 7` days, amber), `safe` (`> 7` days, emerald), `done` (past).
 - **Acceptance Criteria**:
@@ -149,14 +149,14 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
   - Wraps `AppBlockingPanel` with rule creation for `app` (`.exe`) and `website` (domain) targets.
   - Scans running & installed apps via IPC (`get-running-apps`) and provides 15 `POPULAR_WEBSITES` presets.
   - Supports strictness levels (`BlockStrictLevel`) and schedules (`always`, `study_hours`, `custom` HH:mm windows).
-  - Includes Windows `hosts` file cleanup guidance (`# --- FlowTrack Pro Blocks Start ---`) and **Sync Hosts (Admin)** trigger.
+  - Includes Windows `hosts` file cleanup guidance (`# --- PulseForge Blocks Start ---`) and **Sync Hosts (Admin)** trigger.
 - **Acceptance Criteria**:
-  - Protected system processes in `SYSTEM_DENY_LIST` (`explorer`, `dwm`, `csrss`, `flowtrackpro`, etc.) can never be matched or terminated.
+  - Protected system processes in `SYSTEM_DENY_LIST` (`explorer`, `dwm`, `csrss`, `pulseforgepro`, etc.) can never be matched or terminated.
 
 ### 3.13 `FlashcardsPage.tsx` — SM-2 Spaced Repetition System
 - **Purpose**: Active-recall flashcard deck manager and study session runner using SuperMemo-2 scheduling.
 - **Functional Requirements**:
-  - Persists `Flashcard` decks in `flowtrack_flashcards_v1` (with 6 CS/system-design `STARTER_CARDS_DATA` cards).
+  - Persists `Flashcard` decks in `pulseforge_flashcards_v1` (with 6 CS/system-design `STARTER_CARDS_DATA` cards).
   - 4-grade review UI: `Again` (1), `Hard` (2), `Good` (3), `Easy` (4) wired to `calculateSM2`.
   - Intra-day learning steps (`1m` → `10m` → `1d`), leech flagging (`lapses >= 8`), deterministic fuzzing for intervals `>= 7` days, and Markdown/LaTeX rendering (`MarkdownRenderer`).
   - AI flashcard generation via `callUnifiedAI`.
@@ -185,7 +185,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 ### 3.16 `WhiteboardPage.tsx` — Infinite Excalidraw + draw.io Whiteboard
 - **Purpose**: Full-featured vector drawing, sketchy diagramming, sticky notes, and multi-slide presentation board.
 - **Functional Requirements**:
-  - Wraps `FabricWhiteboard` (`storageKey: "flowtrack_fabric_whiteboard_desktop_v1"`) with fullscreen toggle (`Esc` exits fullscreen) and compact header with Dashboard back button.
+  - Wraps `FabricWhiteboard` (`storageKey: "pulseforge_fabric_whiteboard_desktop_v1"`) with fullscreen toggle (`Esc` exits fullscreen) and compact header with Dashboard back button.
   - Supports 16 tools (`select`, `lasso`, `pan`, `pen`, `marker`, `laser`, `eraser`, `rect`, `ellipse`, `diamond`, `triangle`, `cloud`, `line`, `arrow`, `text`, `note`), 7 themes, 14 fonts, 3 sloppiness levels (`architect`, `artist`, `cartoonist`), hachure/solid fills, 60-step undo/redo, multi-slide deck, Mermaid diagram modal + AI generator, and PNG/SVG/JSON export.
 - **Acceptance Criteria**:
   - Empty/placeholder text objects are auto-cleaned on `editing:exited` / `deselected`; `StickyNoteBox` enforces `minHeight = 180`.
@@ -194,7 +194,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 - **Purpose**: Hierarchical visual knowledge mapping with auto-layout, AI generation, and Mini-Map Radar.
 - **Functional Requirements**:
   - Renders via React `createPortal` to `document.body` to bypass CSS transform containing-block traps.
-  - Multi-deck persistence (`flowtrack_mindmap_decks_v2` + Dexie migration via `loadMindMap`/`saveMindMap`).
+  - Multi-deck persistence (`pulseforge_mindmap_decks_v2` + Dexie migration via `loadMindMap`/`saveMindMap`).
   - 3 layout modes (`balanced`, `right-only`, `tree` via `calculateTreeLayout`), 6 edge curve styles (`curved`, `flowchart`, `straight`, `rounded`, `bracket`, `fishbone`), 5 node shapes (`rounded`, `rectangle`, `diamond`, `hexagon`, `cloud`), 4 branch themes (`spectrum`, `ocean`, `forest`, `sunset`), Focus Branch mode (`Ctrl+Shift+F`), cycle-safe reparenting (`wouldCreateCycle`), node image downscaling (`<= 256px`), and Mini-Map Radar Navigator.
 - **Acceptance Criteria**:
   - Reparenting a node into its own descendant is blocked with a warning toast; deleting a node removes all descendants and cleans up cross-links.
@@ -203,7 +203,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 - **Purpose**: Chat-based academic tutor supporting 20+ cloud/local LLM providers, subject personas, and offline fallback.
 - **Functional Requirements**:
   - 6 `SUBJECT_PERSONAS` (`general`, `java`, `dsa`, `physics_math`, `exam_cram`, `custom`).
-  - Multi-session chat history persisted in `flowtrack_ai_chat_sessions_v2` with collapsible sidebar.
+  - Multi-session chat history persisted in `pulseforge_ai_chat_sessions_v2` with collapsible sidebar.
   - Supports `local_rules` (offline), Gemini, Groq, OpenRouter, SambaNova, Cerebras, DeepSeek, GitHub Models, HuggingFace, Together, DeepInfra, Novita, Hyperbolic, Fireworks, Cohere, Perplexity, Mistral, Grok, OpenAI, Cloudflare, Ollama (`11434`), LM Studio (`1234`), and Custom endpoints.
   - Live model discovery (`fetchLiveModels`) and CORS-bypassing `universalAiFetch` via IPC `secure-proxy-fetch`.
 - **Acceptance Criteria**:
@@ -214,7 +214,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
 - **Functional Requirements**:
   - 16 curated `DEFAULT_PORTALS` across 4 categories (`Course Portal`, `Coding & DSA`, `Dev Tools`, `AI Tools`) plus custom user portals (`web_portals_custom_sites`).
   - **3-Slot Persistent LRU Pool**: Keeps up to 3 `<webview>` instances mounted (`display: none` for inactive) for 0ms tab switching without WebContents thrashing.
-  - Encrypted local Credential Vault (`web_portals_vault_credentials`), per-origin zoom persistence (`flowtrack_zoom_<host>`), dark-mode injection (`flowtrack_webview_dark`), and `@mozilla/readability` + `DOMPurify` Reader Mode.
+  - Encrypted local Credential Vault (`web_portals_vault_credentials`), per-origin zoom persistence (`pulseforge_zoom_<host>`), dark-mode injection (`pulseforge_webview_dark`), and `@mozilla/readability` + `DOMPurify` Reader Mode.
 - **Acceptance Criteria**:
   - Maximum 3 `<webview>` nodes exist in the DOM simultaneously; opening a 4th tab evicts the least-recently-used tab.
 
@@ -242,7 +242,7 @@ FlowTrack Pro is a **local-first, privacy-preserving study and developer product
   - 8 category tabs: `all`, `desktop`, `coding`, `theme`, `profile`, `data`, `cloud`, `pomodoro`, `danger`.
   - `desktop`: Autostart, minimize-to-tray, Discord Rich Presence + privacy masking, native window tracking toggles.
   - `coding`: WakaTime `127.0.0.1:7777` status, 1-click `.wakatime.cfg` auto-configuration, live heartbeat stream, and clear heartbeats.
-  - `pomodoro`: Work/break durations, 20-20-20 eye care, 50m focus stretch, 90m posture stretch (`flowtrack_break_settings`), and Web Audio chime test.
+  - `pomodoro`: Work/break durations, 20-20-20 eye care, 50m focus stretch, 90m posture stretch (`pulseforge_break_settings`), and Web Audio chime test.
   - `data` & `cloud`: JSON/CSV full export/import (`backupEngine.ts`, `exportImport.ts`, `dataExport.ts`), Supabase LWW sync (`supabaseSync.ts`), and `LicensesModal`.
 - **Acceptance Criteria**:
   - All backups preserve backward compatibility across Dexie schema versions; destructive resets require explicit confirmation in `danger` tab.

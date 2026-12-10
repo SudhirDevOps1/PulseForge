@@ -8,12 +8,12 @@ license.workspace = true
 tauri-build = { workspace = true }
 
 [dependencies]
-flowtrack-core = { workspace = true }
-flowtrack-db = { workspace = true }
-flowtrack-tracker = { workspace = true }
-flowtrack-wakatime = { workspace = true }
-flowtrack-rpc = { workspace = true }
-flowtrack-sync = { workspace = true }
+pulseforge-core = { workspace = true }
+pulseforge-db = { workspace = true }
+pulseforge-tracker = { workspace = true }
+pulseforge-wakatime = { workspace = true }
+pulseforge-rpc = { workspace = true }
+pulseforge-sync = { workspace = true }
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-shell = { workspace = true }
 tauri-plugin-notification = { workspace = true }

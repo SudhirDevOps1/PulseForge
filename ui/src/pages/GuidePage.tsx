@@ -52,14 +52,14 @@ export function GuidePage() {
         if (res.ok && mounted) {
           setDiagHealth(prev => ({
             ...prev,
-            wakatime: { status: "online", label: "FlowTrack Port 7777 Online" }
+            wakatime: { status: "online", label: "PulseForge Port 7777 Online" }
           }));
         }
       } catch {
         if (mounted) {
           setDiagHealth(prev => ({
             ...prev,
-            wakatime: { status: "idle", label: "Port 7777 Standby (Starts with Electron)" }
+            wakatime: { status: "idle", label: "Port 7777 Standby (Starts with PulseForge)" }
           }));
         }
       }
@@ -117,15 +117,15 @@ export function GuidePage() {
   };
 
   const appInfo = {
-    name: "FlowTrack Pro – Smart Study & Productivity Tracker",
+    name: "PulseForge – Smart Study & Productivity Tracker",
     version: `v${APP_VERSION} (Production Release)`,
-    developer: "Sudhir DevOps (FlowTrack Engineering Team)",
-    repo: "SudhirDevOps1/FlowTrack-Pro",
+    developer: "Sudhir DevOps (PulseForge Engineering Team)",
+    repo: "SudhirDevOps1/PulseForge",
     techStack: [
-      "React 19", "TypeScript 5.9", "Vite 7", "Electron 43", "TailwindCSS 4",
+      "Rust 2021", "Tauri 2", "React 19", "TypeScript 5.9", "Vite 7", "TailwindCSS 4",
       "Fabric.js 7.4 (Whiteboard Engine)", "Dexie.js 4 (IndexedDB)", "Zustand 5",
-      "Framer Motion 12", "C# Win32 Active Window Tracker", "Python REST Backend (SQLite WAL)",
-      "PDF.js 6.1 (PDF Viewer)", "Tesseract.js 7.0 (OCR Flashcards)", "electron-updater", "Web Audio API"
+      "Framer Motion 12", "Win32 Active Window Tracker (windows-rs)", "SQLite WAL + FTS5 (rusqlite)",
+      "PDF.js 6.1 (PDF Viewer)", "Tesseract.js 7.0 (OCR Flashcards)", "Web Audio API"
     ],
   };
 
@@ -333,7 +333,7 @@ export function GuidePage() {
   const features = [
     {
       title: "🌐 In-App Chromium Web Portals Browser",
-      descEn: "Integrated embedded Chromium webview engine for Apna College, PW, Coursera, YouTube, & custom study sites without leaving FlowTrack Pro.",
+      descEn: "Integrated embedded Chromium webview engine for Apna College, PW, Coursera, YouTube, & custom study sites without leaving PulseForge.",
       descHi: "फ्लोट्रैक प्रो के अंदर ही अपना कॉलेज, PW, Coursera और YouTube चलाने के लिए इन-ऐप वेबव्यू ब्राउज़र इंजन।",
       icon: "🌐",
       tag: "Chromium Engine"
@@ -437,11 +437,11 @@ export function GuidePage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            FlowTrack Pro <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent italic">User Guide & Complete Manual</span>
+            PulseForge <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent italic">User Guide & Complete Manual</span>
           </h1>
 
           <p className="max-w-3xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            FlowTrack Pro is your 100% privacy-first, offline-capable master study system. Learn how to master your schedule, track screen time, generate PDF reports, and study with maximum efficiency.
+            PulseForge is your 100% privacy-first, offline-capable master study system. Learn how to master your schedule, track screen time, generate PDF reports, and study with maximum efficiency.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -534,7 +534,7 @@ export function GuidePage() {
                   await Notification.requestPermission();
                 }
                 if (Notification.permission === "granted") {
-                  new Notification("FlowTrack Pro Guide", {
+                  new Notification("PulseForge Guide", {
                     body: "🔔 Rest break & timer alerts are fully functional!",
                     icon: "/icon.png"
                   });
@@ -547,7 +547,7 @@ export function GuidePage() {
 
           <FeedbackButton
             variant="secondary"
-            successText="📋 FlowTrack IDE URL Copied!"
+            successText="📋 PulseForge IDE URL Copied!"
             onClick={async () => {
               await navigator.clipboard.writeText("http://127.0.0.1:7777/api/v1");
             }}
@@ -641,14 +641,14 @@ export function GuidePage() {
         <div className="grid gap-6 md:grid-cols-2">
           <Panel className="space-y-4 border-l-4 border-cyan-500 p-6">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <span>🛡️ What is FlowTrack Pro? / यह क्या है?</span>
+              <span>🛡️ What is PulseForge? / यह क्या है?</span>
             </h2>
             <div className="space-y-3 text-sm text-slate-300 leading-relaxed">
               <p>
-                <strong>English:</strong> FlowTrack Pro is a privacy-first, high-performance desktop application designed for students, software engineers, and competitive exam aspirants. All activity tracking, study timestamps, flashcards, and notes remain 100% stored on your local computer.
+                <strong>English:</strong> PulseForge is a privacy-first, high-performance desktop application designed for students, software engineers, and competitive exam aspirants. All activity tracking, study timestamps, flashcards, and notes remain 100% stored on your local computer.
               </p>
               <p>
-                <strong>Hindi:</strong> FlowTrack Pro एक 'Privacy-First' और हाई-परफॉर्मेस मास्टर स्टडी ट्रैकर है। इसमें आपका सारा डेटा केवल आपके कंप्यूटर पर ही सुरक्षित रहता है — कोई क्लाउड निर्भरता या डेटा ट्रैकिंग नहीं है।
+                <strong>Hindi:</strong> PulseForge एक 'Privacy-First' और हाई-परफॉर्मेस मास्टर स्टडी ट्रैकर है। इसमें आपका सारा डेटा केवल आपके कंप्यूटर पर ही सुरक्षित रहता है — कोई क्लाउड निर्भरता या डेटा ट्रैकिंग नहीं है।
               </p>
             </div>
           </Panel>
@@ -771,7 +771,7 @@ export function GuidePage() {
             <div className="p-4 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
               <div className="text-cyan-400 font-bold">1. Daily App Tracking JSON Logs:</div>
               <div className="text-slate-300 break-all bg-white/5 p-2 rounded-xl">
-                C:\Users\&lt;Your-Username&gt;\AppData\Roaming\FlowTrack Pro\activity-log\YYYY-MM-DD.json
+                C:\Users\&lt;Your-Username&gt;\AppData\Roaming\PulseForge\activity-log\YYYY-MM-DD.json
               </div>
               <p className="text-[11px] font-sans text-slate-400">Stores active window titles, process names, duration in seconds for each app used today.</p>
             </div>
@@ -779,7 +779,7 @@ export function GuidePage() {
             <div className="p-4 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
               <div className="text-purple-400 font-bold">2. Subjects & Study Sessions Database (IndexedDB):</div>
               <div className="text-slate-300 break-all bg-white/5 p-2 rounded-xl">
-                C:\Users\&lt;Your-Username&gt;\AppData\Roaming\FlowTrack Pro\IndexedDB\
+                C:\Users\&lt;Your-Username&gt;\AppData\Roaming\PulseForge\IndexedDB\
               </div>
               <p className="text-[11px] font-sans text-slate-400">Stores your subjects, completed timer sessions, flashcard decks, notes, and user settings.</p>
             </div>
@@ -795,7 +795,7 @@ export function GuidePage() {
               <Cpu className="w-6 h-6 text-cyan-400" />
               Desktop App Engineering & Architecture
             </h2>
-            <p className="text-xs text-slate-400 mt-1">Under-the-hood technologies powering FlowTrack Pro Desktop Engine</p>
+            <p className="text-xs text-slate-400 mt-1">Under-the-hood technologies powering PulseForge Desktop Engine</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -834,7 +834,7 @@ export function GuidePage() {
                 Built on the Shoulders of Open-Source Giants
               </h2>
               <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-                <strong className="text-white">FlowTrack Pro</strong> was crafted with utmost passion & precision by <strong className="text-rose-400">Sudhir DevOps</strong>. This application is powered by an ecosystem of world-class, battle-tested open-source libraries that make fast, privacy-first, 100% offline study tracking possible.
+                <strong className="text-white">PulseForge</strong> was crafted with utmost passion & precision by <strong className="text-rose-400">Sudhir DevOps</strong>. This application is powered by an ecosystem of world-class, battle-tested open-source libraries that make fast, privacy-first, 100% offline study tracking possible.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-400">
                 <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
@@ -861,7 +861,7 @@ export function GuidePage() {
               <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-950/40 to-slate-900 border border-emerald-500/30 space-y-2">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-emerald-400 text-sm flex items-center gap-1.5">
-                    <span>🛡️ FlowTrack Native Sensor Core</span>
+                    <span>🛡️ PulseForge Native Sensor Core</span>
                   </h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
                     Local Telemetry
@@ -880,7 +880,7 @@ export function GuidePage() {
               <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/40 to-slate-900 border border-indigo-500/30 space-y-2">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-indigo-400 text-sm flex items-center gap-1.5">
-                    <span>🧘 FlowTrack Ergonomic Rest Synthesizer</span>
+                    <span>🧘 PulseForge Ergonomic Rest Synthesizer</span>
                   </h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
                     Ergonomics
@@ -899,7 +899,7 @@ export function GuidePage() {
               <div className="p-4 rounded-2xl bg-gradient-to-br from-purple-950/40 to-slate-900 border border-purple-500/30 space-y-2">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-purple-400 text-sm flex items-center gap-1.5">
-                    <span>🧠 FlowTrack Neural Memory Engine</span>
+                    <span>🧠 PulseForge Neural Memory Engine</span>
                   </h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/20">
                     Spaced Repetition
@@ -918,7 +918,7 @@ export function GuidePage() {
               <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-950/40 to-slate-900 border border-cyan-500/30 space-y-2">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-cyan-400 text-sm flex items-center gap-1.5">
-                    <span>⚡ FlowTrack Developer Studio</span>
+                    <span>⚡ PulseForge Developer Studio</span>
                   </h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
                     IDE Categorizer
@@ -952,16 +952,16 @@ export function GuidePage() {
                 desc: "Declarative component-based user interface architecture with concurrent mode, high-speed virtual DOM reconciliation, and instant responsive states."
               },
               {
-                name: "Electron",
-                version: "v43.1",
-                role: "Cross-Platform Native Desktop Shell",
+                name: "Tauri",
+                version: "v2",
+                role: "Native Desktop Shell & IPC Bridge",
                 color: "from-sky-500/10 to-indigo-500/10 border-sky-500/30 text-sky-400",
                 badgeColor: "bg-sky-500/10 text-sky-300 border-sky-500/20",
-                docs: "https://www.electronjs.org",
-                github: "https://github.com/electron/electron",
-                license: "MIT",
-                icon: "⚡",
-                desc: "Powers FlowTrack Pro's desktop application runtime, multi-windowing, Picture-in-Picture floating widget, IPC communications, and background win-tracker daemon."
+                docs: "https://v2.tauri.app",
+                github: "https://github.com/tauri-apps/tauri",
+                license: "MIT / Apache-2.0",
+                icon: "🦀",
+                desc: "Powers PulseForge's desktop runtime: native WebView window, system tray, Picture-in-Picture floating widget, IPC command bridge, and the background Rust services (tracker, WakaTime receiver, Discord RPC, SQLite)."
               },
               {
                 name: "Vite",
@@ -985,7 +985,7 @@ export function GuidePage() {
                 github: "https://github.com/tailwindlabs/tailwindcss",
                 license: "MIT",
                 icon: "🎨",
-                desc: "Powers FlowTrack Pro's sleek dark theme, glassmorphism backdrop blurs, responsive grids, custom scrollbars, and fluid print layouts."
+                desc: "Powers PulseForge's sleek dark theme, glassmorphism backdrop blurs, responsive grids, custom scrollbars, and fluid print layouts."
               },
               {
                 name: "Fabric.js",
@@ -1213,7 +1213,7 @@ export function GuidePage() {
                 <span>Crafted with devotion for students & developers worldwide by <strong>Sudhir DevOps</strong></span>
               </div>
               <a
-                href="https://github.com/SudhirDevOps1/FlowTrack-Pro"
+                href="https://github.com/SudhirDevOps1/PulseForge"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-bold transition-all shrink-0"

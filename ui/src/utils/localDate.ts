@@ -1,6 +1,6 @@
 /**
  * localDate.ts
- * Single source of truth for local calendar date representations across FlowTrack Pro.
+ * Single source of truth for local calendar date representations across PulseForge.
  * Replaces all brittle toISOString().split("T")[0] calls that cause UTC midnight misattribution.
  */
 

@@ -1,4 +1,4 @@
-// Shared Data Models across FlowTrack Pro Ecosystem
+// Shared Data Models across PulseForge Ecosystem
 
 export type RecurrenceType = "none" | "daily" | "weekly" | "custom_days" | "monthly" | "custom";
 

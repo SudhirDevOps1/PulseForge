@@ -1,0 +1,46 @@
+/**
+ * Vitest setup for the jsdom environment.
+ *
+ * Node 26 ships an experimental `localStorage` global that is `undefined`
+ * unless the process is started with `--localstorage-file`. Because Vitest's
+ * jsdom environment installs globals onto `globalThis` (where `window` points),
+ * that undefined value shadows jsdom's working implementation.
+ *
+ * Install a small in-memory Storage polyfill when the environment is missing
+ * one, so tests can use `localStorage` / `window.localStorage` normally.
+ */
+class MemoryStorage implements Storage {
+  private readonly store = new Map<string, string>();
+
+  get length(): number {
+    return this.store.size;
+  }
+
+  clear(): void {
+    this.store.clear();
+  }
+
+  getItem(key: string): string | null {
+    return this.store.has(key) ? this.store.get(key)! : null;
+  }
+
+  key(index: number): string | null {
+    return Array.from(this.store.keys())[index] ?? null;
+  }
+
+  removeItem(key: string): void {
+    this.store.delete(key);
+  }
+
+  setItem(key: string, value: string): void {
+    this.store.set(key, String(value));
+  }
+}
+
+if (typeof globalThis.localStorage === "undefined") {
+  Object.defineProperty(globalThis, "localStorage", {
+    value: new MemoryStorage(),
+    configurable: true,
+    writable: true,
+  });
+}

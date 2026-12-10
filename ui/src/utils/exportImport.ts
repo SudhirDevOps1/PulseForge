@@ -3,7 +3,7 @@ import type { StudySession, Subject } from "@/types/models";
 
 export interface BackupPayload {
   exportedAt: string;
-  app: "FlowTrack";
+  app: "PulseForge";
   subjects: Subject[];
   sessions: StudySession[];
   settings?: { key: string; value: string }[];
@@ -56,7 +56,7 @@ export async function exportData(
   const now = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   const dateStr = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}`;
-  const defaultFilename = customFilename || `flowtrack-backup-${dateStr}.json`;
+  const defaultFilename = customFilename || `pulseforge-backup-${dateStr}.json`;
   const jsonContent = JSON.stringify(cleanedPayload, null, 2);
 
   return await saveTextFileSafely(
@@ -64,7 +64,7 @@ export async function exportData(
     defaultFilename,
     "application/json",
     [
-      { name: "FlowTrack JSON Backup", extensions: ["json"] },
+      { name: "PulseForge JSON Backup", extensions: ["json"] },
       { name: "All Files", extensions: ["*"] }
     ]
   );
@@ -196,7 +196,7 @@ export async function importBackup(file: File): Promise<BackupPayload> {
   if (!parsed.sessions) parsed.sessions = [];
   
   // Set app header if not present
-  parsed.app = "FlowTrack";
+  parsed.app = "PulseForge";
   
   // Add import timestamp
   parsed.importedAt = new Date().toISOString();
@@ -222,8 +222,8 @@ export function validateImportFile(payload: BackupPayload): ImportValidationRepo
   let skippedSubjects = 0;
 
   // Check app identifier
-  if (payload.app !== "FlowTrack") {
-    warnings.push("This backup was not created by FlowTrack. Compatibility may be limited.");
+  if (payload.app !== "PulseForge") {
+    warnings.push("This backup was not created by PulseForge. Compatibility may be limited.");
   }
 
   // Validate sessions

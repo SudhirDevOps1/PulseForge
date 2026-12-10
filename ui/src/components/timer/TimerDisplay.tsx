@@ -30,7 +30,7 @@ export function TimerDisplay({
 }: TimerDisplayProps) {
   const [displayMode, setDisplayMode] = useState<"dial" | "digital">(() => {
     try {
-      return (localStorage.getItem("flowtrack_timer_display_mode") as "dial" | "digital") || "dial";
+      return (localStorage.getItem("pulseforge_timer_display_mode") as "dial" | "digital") || "dial";
     } catch {
       return "dial";
     }
@@ -41,7 +41,7 @@ export function TimerDisplay({
   const handleToggleDisplayMode = (mode: "dial" | "digital") => {
     setDisplayMode(mode);
     try {
-      localStorage.setItem("flowtrack_timer_display_mode", mode);
+      localStorage.setItem("pulseforge_timer_display_mode", mode);
     } catch {}
   };
 

@@ -79,7 +79,7 @@ const VAULT_KEY = "web_portals_vault_credentials";
 function encryptVal(text: string): string {
   if (!text) return "";
   try {
-    const k = "FlowTrackVault2026Key";
+    const k = "PulseForgeVault2026Key";
     let res = "";
     for (let i = 0; i < text.length; i++) {
       res += String.fromCharCode(text.charCodeAt(i) ^ k.charCodeAt(i % k.length));
@@ -92,7 +92,7 @@ function decryptVal(encoded: string): string {
   if (!encoded) return "";
   try {
     const text = atob(encoded);
-    const k = "FlowTrackVault2026Key";
+    const k = "PulseForgeVault2026Key";
     let res = "";
     for (let i = 0; i < text.length; i++) {
       res += String.fromCharCode(text.charCodeAt(i) ^ k.charCodeAt(i % k.length));
@@ -268,7 +268,7 @@ export function WebPortalsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchMatches, setSearchMatches] = useState({ active: 0, total: 0 });
   const [zoomFactor, setZoomFactor] = useState(1.0);
-  const [isWebviewDark, setIsWebviewDark] = useState(() => localStorage.getItem("flowtrack_webview_dark") === "true");
+  const [isWebviewDark, setIsWebviewDark] = useState(() => localStorage.getItem("pulseforge_webview_dark") === "true");
   const [isReaderMode, setIsReaderMode] = useState(false);
   const [readerArticle, setReaderArticle] = useState<{ title: string; byline?: string; content: string } | null>(null);
   const [downloadNotice, setDownloadNotice] = useState<{ active: boolean; filename: string; progress: number; completed: boolean; savePath?: string } | null>(null);
@@ -310,7 +310,7 @@ export function WebPortalsPage() {
     if (!activeUrl) return;
     try {
       const host = new URL(activeUrl).hostname;
-      const savedZoom = localStorage.getItem("flowtrack_zoom_" + host);
+      const savedZoom = localStorage.getItem("pulseforge_zoom_" + host);
       const factor = savedZoom ? parseFloat(savedZoom) : 1.0;
       setZoomFactor(factor);
       const wv = getWebview();
@@ -369,7 +369,7 @@ export function WebPortalsPage() {
     if (activeUrl) {
       try {
         const host = new URL(activeUrl).hostname;
-        localStorage.setItem("flowtrack_zoom_" + host, String(next));
+        localStorage.setItem("pulseforge_zoom_" + host, String(next));
       } catch {}
     }
   };
@@ -383,7 +383,7 @@ export function WebPortalsPage() {
     if (activeUrl) {
       try {
         const host = new URL(activeUrl).hostname;
-        localStorage.removeItem("flowtrack_zoom_" + host);
+        localStorage.removeItem("pulseforge_zoom_" + host);
       } catch {}
     }
   };
@@ -431,7 +431,7 @@ export function WebPortalsPage() {
   const handleToggleDarkMode = () => {
     const next = !isWebviewDark;
     setIsWebviewDark(next);
-    localStorage.setItem("flowtrack_webview_dark", String(next));
+    localStorage.setItem("pulseforge_webview_dark", String(next));
     const wv = getWebview();
     if (wv && typeof wv.insertCSS === "function") {
       if (next) {
@@ -630,7 +630,7 @@ export function WebPortalsPage() {
       return;
     }
 
-    // Open external links in a fresh tab inside FlowTrack browser
+    // Open external links in a fresh tab inside PulseForge browser
     const newId = crypto.randomUUID();
     const newTab: WebTab = {
       id: newId,
@@ -673,8 +673,8 @@ export function WebPortalsPage() {
 
     const skipScript = `
       (() => {
-        if (window.__flowtrack_yt_adskip_init) return;
-        window.__flowtrack_yt_adskip_init = true;
+        if (window.__pulseforge_yt_adskip_init) return;
+        window.__pulseforge_yt_adskip_init = true;
 
         let wasMutedByAdSkipper = false;
 
@@ -776,7 +776,7 @@ export function WebPortalsPage() {
       .then((image: any) => {
         const a = document.createElement("a");
         a.href = image.toDataURL();
-        a.download = `FlowTrack_Study_Slide_${Date.now()}.png`;
+        a.download = `PulseForge_Study_Slide_${Date.now()}.png`;
         a.click();
         setFillToast("📸 Study slide snapshot saved to Downloads!");
         setTimeout(() => setFillToast(null), 3000);
@@ -1543,7 +1543,7 @@ export function WebPortalsPage() {
                         <WebviewViewport
                           tabId={tab.id}
                           initialUrl={tab.srcUrl}
-                          allowInsecure={localStorage.getItem("flowtrack_webview_allow_insecure") !== "false"}
+                          allowInsecure={localStorage.getItem("pulseforge_webview_allow_insecure") !== "false"}
                           onMount={handleWebviewMount}
                           onUnmount={handleWebviewUnmount}
                           onNavigate={handleNavigate}
@@ -1563,7 +1563,7 @@ export function WebPortalsPage() {
                 <div>
                   <h3 className="text-base font-bold text-white">Chromium Engine Active in Desktop Mode</h3>
                   <p className="text-xs text-slate-400 max-w-sm mt-1">
-                    The embedded in-app browser runs natively inside the FlowTrack Pro desktop application.
+                    The embedded in-app browser runs natively inside the PulseForge desktop application.
                   </p>
                 </div>
                 <button

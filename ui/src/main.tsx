@@ -5,6 +5,11 @@ import "./index.css";
 import { App } from "./App";
 import { registerServiceWorker } from "./sw-register";
 import { applyTheme, getThemeColors } from "@/utils/themes";
+import { migrateLegacyLocalStorage, migrateLegacyIndexedDb } from "@/utils/legacyBrandMigration";
+
+// One-time continuity for data stored under the legacy FlowTrack brand.
+migrateLegacyLocalStorage();
+void migrateLegacyIndexedDb();
 
 // Apply default theme immediately on script load
 applyTheme(getThemeColors("oled"));

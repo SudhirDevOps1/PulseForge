@@ -1,6 +1,6 @@
-# FlowTrack Pro — Feature & Module Technical Specifications
+# PulseForge — Feature & Module Technical Specifications
 
-> **Purpose**: Exact algorithmic, state-machine, and UI/engine specifications for rebuilding FlowTrack Pro's 35+ utility modules and core components in Rust (Tauri 2.x + Rust Core primary, with pure-Rust UI notes).  
+> **Purpose**: Exact algorithmic, state-machine, and UI/engine specifications for rebuilding PulseForge's 35+ utility modules and core components in Rust (Tauri 2.x + Rust Core primary, with pure-Rust UI notes).  
 > **Rule**: Every file path, symbol name, constant, and formula below is verified directly against `desktop-app/src/`.
 
 ---
@@ -114,7 +114,7 @@
 ### 4.1 `appCategorizer.ts`
 - `classifyApplication(appName, windowTitle, customOverrides?) -> AppCategory` (`"study" | "browser" | "social" | "entertainment" | "system"`):
   1. `customOverrides[cleanApp]` / `customOverrides[appName]` (highest priority).
-  2. `isSelfApp` (`electron`, `flowtrack`, `flowtrack pro`, `study tracker`) $\rightarrow$ `"system"`.
+  2. `isSelfApp` (`electron`, `pulseforge`, `study tracker`) $\rightarrow$ `"system"`.
   3. Dedicated sets: `ENTERTAINMENT_PROCESSES` $\rightarrow$ `SOCIAL_PROCESSES` $\rightarrow$ `STUDY_PROCESSES`.
   4. `BROWSER_PROCESSES` (or `"web-portal-browser"`): inspects `windowTitle` for `youtube` + `STUDY_KEYWORDS` (`"study"` vs `"entertainment"`), social domains (`instagram`, `facebook`, `twitter`, `x.com`, `linkedin`), `ENTERTAINMENT_KEYWORDS`, `STUDY_KEYWORDS`, else `"browser"`.
   5. Non-browser with `STUDY_KEYWORDS` in title $\rightarrow$ `"study"`, else `"system"`.
@@ -207,7 +207,7 @@
 
 ## 9. Local OCR Engine (`desktop-app/src/utils/ocrEngine.ts`)
 
-- **Opt-In Privacy Gate**: `isOcrEnabled()` reads `flowtrack_ocr_enabled` from `localStorage` (defaults to `false`).
+- **Opt-In Privacy Gate**: `isOcrEnabled()` reads `pulseforge_ocr_enabled` from `localStorage` (defaults to `false`).
 - **Secret Redaction (`sanitizeOcrText`)**: Redacts `(bearer|token|key|secret|password|passwd) [: =] ...` $\rightarrow$ `[REDACTED_SECRET]` and `>=32`-char alphanumeric tokens $\rightarrow$ `[REDACTED_HASH]`.
 - **Text & Canvas Preprocessing**:
   - `cleanExtractedText`: De-hyphenates line-wrapped words (`micro-\nprocessor` $\rightarrow$ `microprocessor`) and normalizes whitespace.
@@ -218,7 +218,7 @@
 
 ## 10. App & Website Blocker (`blockMatch.ts` & `AppBlockingPanel.tsx`)
 
-- **System Protection (`SYSTEM_DENY_LIST`)**: 19 protected processes (`explorer`, `applicationframehost`, `dwm`, `csrss`, `winlogon`, `services`, `lsass`, `svchost`, `electron`, `flowtrackpro`, `flowtrack`, `taskmgr`, `regedit`, `cmd`, `powershell`, `windowsterminal`, `system`, `idle`, `systemsettings`) can never be matched/killed.
+- **System Protection (`SYSTEM_DENY_LIST`)**: 19 protected processes (`explorer`, `applicationframehost`, `dwm`, `csrss`, `winlogon`, `services`, `lsass`, `svchost`, `electron`, `pulseforgepro`, `pulseforge`, `taskmgr`, `regedit`, `cmd`, `powershell`, `windowsterminal`, `system`, `idle`, `systemsettings`) can never be matched/killed.
 - **Process Matching (`matchApp`)**: Exact normalized match (`cleanProc === cleanTarget`) or helper prefix (`cleanProc.startsWith(cleanTarget + "." | "-")`) — eliminates false-positive substring kills.
 - **Website Matching (`matchWebsite`)**: Checks `BROWSER_PROCESSES` (`chrome`, `msedge`, `firefox`, `brave`, `opera`, `vivaldi`, `safari`, `chromium`, `arc`) window titles with boundary regex for domain/brand (`>= 4` chars), or direct substring in `isWebview` mode.
 - **Schedule Evaluation (`isRuleScheduleActive`)**: Supports `"always"`, `"study_hours"` (active when timer is running & unpaused), and `"custom"` (`HH:mm` daytime and overnight wrap-around windows, e.g., `22:00`–`04:00`).

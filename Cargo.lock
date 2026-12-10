@@ -1168,108 +1168,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "flowtrack-core"
-version = "0.6.0"
-dependencies = [
- "aes-gcm",
- "anyhow",
- "base64 0.22.1",
- "chrono",
- "hmac",
- "pbkdf2",
- "rand 0.8.8",
- "regex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "flowtrack-db"
-version = "0.6.0"
-dependencies = [
- "aes-gcm",
- "anyhow",
- "base64 0.22.1",
- "chrono",
- "flowtrack-core",
- "hmac",
- "pbkdf2",
- "rand 0.8.8",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "flowtrack-rpc"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "flowtrack-core",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "flowtrack-sync"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "chrono",
- "flowtrack-core",
- "flowtrack-db",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "flowtrack-tracker"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "chrono",
- "flowtrack-core",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "windows 0.58.0",
-]
-
-[[package]]
-name = "flowtrack-wakatime"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "axum",
- "chrono",
- "flowtrack-core",
- "flowtrack-db",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tower-http",
- "tracing",
-]
-
-[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3146,18 +3044,59 @@ dependencies = [
 ]
 
 [[package]]
+name = "pulseforge-core"
+version = "0.6.0"
+dependencies = [
+ "aes-gcm",
+ "anyhow",
+ "base64 0.22.1",
+ "chrono",
+ "hmac",
+ "pbkdf2",
+ "rand 0.8.8",
+ "regex",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "pulseforge-db"
+version = "0.6.0"
+dependencies = [
+ "aes-gcm",
+ "anyhow",
+ "base64 0.22.1",
+ "chrono",
+ "hmac",
+ "pbkdf2",
+ "pulseforge-core",
+ "rand 0.8.8",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
 name = "pulseforge-desktop"
 version = "0.6.0"
 dependencies = [
  "anyhow",
  "axum",
  "chrono",
- "flowtrack-core",
- "flowtrack-db",
- "flowtrack-rpc",
- "flowtrack-sync",
- "flowtrack-tracker",
- "flowtrack-wakatime",
+ "pulseforge-core",
+ "pulseforge-db",
+ "pulseforge-rpc",
+ "pulseforge-sync",
+ "pulseforge-tracker",
+ "pulseforge-wakatime",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
@@ -3169,6 +3108,67 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
+]
+
+[[package]]
+name = "pulseforge-rpc"
+version = "0.6.0"
+dependencies = [
+ "anyhow",
+ "pulseforge-core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "pulseforge-sync"
+version = "0.6.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "pulseforge-core",
+ "pulseforge-db",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "pulseforge-tracker"
+version = "0.6.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "pulseforge-core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "windows 0.58.0",
+]
+
+[[package]]
+name = "pulseforge-wakatime"
+version = "0.6.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "chrono",
+ "pulseforge-core",
+ "pulseforge-db",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tower-http",
+ "tracing",
 ]
 
 [[package]]

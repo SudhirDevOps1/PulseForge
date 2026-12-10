@@ -84,7 +84,7 @@ export const PipOverlayWidget: React.FC = () => {
         console.error("Document PiP request error:", err);
       }
     } else {
-      alert("Document Picture-in-Picture API is supported in Chrome 116+ or FlowTrack Desktop App!");
+      alert("Document Picture-in-Picture API is supported in Chrome 116+ or PulseForge Desktop App!");
     }
   };
 

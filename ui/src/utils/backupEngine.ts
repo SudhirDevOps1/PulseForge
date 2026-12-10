@@ -2,7 +2,7 @@ import { exportDB, importInto } from "dexie-export-import";
 import { db } from "@/lib/db";
 
 export interface EncryptedBackupEnvelope {
-  flowtrack_encrypted: true;
+  pulseforge_encrypted: true;
   version: number;
   algorithm: "AES-256-GCM";
   kdf: "PBKDF2-SHA256";
@@ -94,7 +94,7 @@ export async function encryptBackupData(plainText: string, password: string): Pr
   );
 
   const envelope: EncryptedBackupEnvelope = {
-    flowtrack_encrypted: true,
+    pulseforge_encrypted: true,
     version: 1,
     algorithm: "AES-256-GCM",
     kdf: "PBKDF2-SHA256",
@@ -112,7 +112,7 @@ export async function encryptBackupData(plainText: string, password: string): Pr
  */
 export async function decryptBackupData(envelopeJson: string, password: string): Promise<string> {
   const parsed = JSON.parse(envelopeJson);
-  if (!parsed.flowtrack_encrypted || parsed.algorithm !== "AES-256-GCM") {
+  if (!parsed.pulseforge_encrypted || parsed.algorithm !== "AES-256-GCM") {
     throw new Error("Invalid or unsupported encrypted backup format.");
   }
 
@@ -136,7 +136,7 @@ export async function decryptBackupData(envelopeJson: string, password: string):
 }
 
 /**
- * Validates the schema of a FlowTrack Dexie backup.
+ * Validates the schema of a PulseForge Dexie backup.
  */
 export function validateBackupSchema(jsonStr: string): { valid: boolean; tableCount: number; error?: string } {
   try {
@@ -168,10 +168,10 @@ export async function exportLocalDatabase(password?: string): Promise<{ blob: Bl
   if (password && password.trim().length > 0) {
     const encrypted = await encryptBackupData(rawText, password.trim());
     const blob = new Blob([encrypted], { type: "application/json" });
-    return { blob, filename: `flowtrack-backup-${timestamp}.enc.json` };
+    return { blob, filename: `pulseforge-backup-${timestamp}.enc.json` };
   }
 
-  return { blob: rawBlob, filename: `flowtrack-backup-${timestamp}.json` };
+  return { blob: rawBlob, filename: `pulseforge-backup-${timestamp}.json` };
 }
 
 /**
@@ -181,7 +181,7 @@ export async function importLocalDatabase(fileText: string, password?: string): 
   let jsonText = fileText.trim();
 
   // If encrypted, decrypt first
-  if (jsonText.includes('"flowtrack_encrypted": true') || jsonText.includes('"flowtrack_encrypted":true')) {
+  if (jsonText.includes('"pulseforge_encrypted": true') || jsonText.includes('"pulseforge_encrypted":true')) {
     if (!password || password.trim().length === 0) {
       throw new Error("Password required to decrypt this encrypted backup file.");
     }

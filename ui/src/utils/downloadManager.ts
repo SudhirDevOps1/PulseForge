@@ -131,7 +131,7 @@ export class DownloadManager {
 
     const exportData = {
       exportedAt: new Date().toISOString(),
-      app: "FlowTrack",
+      app: "PulseForge",
       version: "1.0",
       totalSessions: sessions.length,
       totalSubjects: subjects.length,
@@ -174,7 +174,7 @@ export class DownloadManager {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowTrack Study Report</title>
+  <title>PulseForge Study Report</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -286,7 +286,7 @@ export class DownloadManager {
 <body>
   <div class="container">
     <div class="header">
-      <h1>📊 FlowTrack Study Report</h1>
+      <h1>📊 PulseForge Study Report</h1>
       <p>Performance Analytics & Study Summary</p>
     </div>
     
@@ -336,7 +336,7 @@ export class DownloadManager {
 
     <div class="footer">
       <p>Generated on ${format(new Date(), "MMMM dd, yyyy 'at' h:mm a")}</p>
-      <p>FlowTrack Pro v1.0 • Privacy First • Data Owned by User</p>
+      <p>PulseForge v1.0 • Privacy First • Data Owned by User</p>
     </div>
   </div>
 </body>

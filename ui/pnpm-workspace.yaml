@@ -1,0 +1,9 @@
+# pnpm settings (pnpm >= 10 reads its configuration from this file).
+# esbuild's install script fetches the platform binary and must run;
+# the other dependencies work fine without their optional postinstall scripts.
+allowBuilds:
+  esbuild: true
+  "@firebase/util": false
+  canvas: false
+  protobufjs: false
+  tesseract.js: false

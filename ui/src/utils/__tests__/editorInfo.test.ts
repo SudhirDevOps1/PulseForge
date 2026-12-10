@@ -13,8 +13,8 @@ describe("Coding Stats & Editor Aggregator", () => {
 
   it("accurately aggregates coding time by language and editor", () => {
     const heartbeats: HeartbeatItem[] = [
-      { entity: "App.tsx", time: 1000, language: "TypeScript", project: "FlowTrack", editor: "VS Code" },
-      { entity: "App.tsx", time: 1060, language: "TypeScript", project: "FlowTrack", editor: "VS Code" },
+      { entity: "App.tsx", time: 1000, language: "TypeScript", project: "PulseForge", editor: "VS Code" },
+      { entity: "App.tsx", time: 1060, language: "TypeScript", project: "PulseForge", editor: "VS Code" },
       { entity: "main.py", time: 2000, language: "Python", project: "StudyAI", editor: "Cursor" },
     ];
 

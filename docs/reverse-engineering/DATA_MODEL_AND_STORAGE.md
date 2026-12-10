@@ -1,14 +1,14 @@
-# FlowTrack Pro — Data Model & Storage Specification
+# PulseForge — Data Model & Storage Specification
 
-This document reverse-engineers all persistence layers, schemas, migration rules, conflict resolution, and encrypted backup formats in **FlowTrack Pro** (`d:\coding project\FlowTrack-Pro`), providing exact Rust `rusqlite` / `sqlx` DDL and `serde` struct definitions for a 1:1 rebuild.
+This document reverse-engineers all persistence layers, schemas, migration rules, conflict resolution, and encrypted backup formats in **PulseForge** (`d:\coding project\PulseForge`), providing exact Rust `rusqlite` / `sqlx` DDL and `serde` struct definitions for a 1:1 rebuild.
 
 ---
 
 ## 1. Storage Topology Overview
 
-FlowTrack Pro currently persists data across four distinct local stores plus optional cloud replication:
+PulseForge currently persists data across four distinct local stores plus optional cloud replication:
 
-1. **Dexie (IndexedDB) — `FlowTrackDB`** (`desktop-app/src/lib/db.ts`): Primary frontend store for subjects, study sessions, settings, tasks, timeboxes, OCR entries, mind maps, sticky boards, notepad docs, and sync tombstones.
+1. **Dexie (IndexedDB) — `PulseForgeDB`** (`desktop-app/src/lib/db.ts`): Primary frontend store for subjects, study sessions, settings, tasks, timeboxes, OCR entries, mind maps, sticky boards, notepad docs, and sync tombstones.
 2. **SQLite WAL — `Store` & `AppAnalytics`** (`web-app/backend.py`): Optional Python backend store on port `5001` (`PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;`).
 3. **Atomic Daily JSON Logs** (`desktop-app/electron.js` + `electron-main/wakatime-receiver.js`):
    - Window activity logs: `<userData>/YYYY-MM-DD.json` (max **50,000** entries/day on disk; **2,000**-entry in-memory UI cache).
@@ -16,11 +16,11 @@ FlowTrack Pro currently persists data across four distinct local stores plus opt
    - Desktop settings: `<userData>/desktop-settings.json`.
 4. **Supabase PostgREST Cloud Sync** (`desktop-app/src/lib/supabaseSync.ts`): Offline-first Last-Write-Wins (LWW) + Tombstone replication for `subjects` and `study_sessions`.
 
-In the **Rust rebuild (`flowtrack-db`)**, Dexie IndexedDB and `backend.py` SQLite unify into a single **SQLite WAL** database (preserving JSON/encrypted backup import/export compatibility with existing Dexie backups).
+In the **Rust rebuild (`pulseforge-db`)**, Dexie IndexedDB and `backend.py` SQLite unify into a single **SQLite WAL** database (preserving JSON/encrypted backup import/export compatibility with existing Dexie backups).
 
 ---
 
-## 2. Dexie `FlowTrackDB` Schema Evolution (v1 -> v2 -> v3)
+## 2. Dexie `PulseForgeDB` Schema Evolution (v1 -> v2 -> v3)
 
 Defined in `desktop-app/src/lib/db.ts` (lines 11–62):
 
@@ -38,10 +38,10 @@ Defined in `desktop-app/src/lib/db.ts` (lines 11–62):
 | **v3** | `tombstones` | `id, tableName, deletedAt` | `SyncTombstone` (`db.ts:5`) |
 
 ### 2.1 `localStorage` -> Dexie v2 Migration (`storageMigration.ts`)
-`desktop-app/src/utils/storageMigration.ts` (`initStorageMigration`) idempotently migrates legacy `localStorage` keys into Dexie v2 tables under flag `flowtrack_storage_migration_v2 = "v2-done"`:
-- `flowtrack_pro_mindmap_nodes_v2` -> `db.mindMaps` (`id: "default_mindmap"`)
+`desktop-app/src/utils/storageMigration.ts` (`initStorageMigration`) idempotently migrates legacy `localStorage` keys into Dexie v2 tables under flag `pulseforge_storage_migration_v2 = "v2-done"`:
+- `pulseforge_pro_mindmap_nodes_v2` -> `db.mindMaps` (`id: "default_mindmap"`)
 - `workspace_sticky_notes` -> `db.boards` (`id: "default_board"`)
-- `flowtrack_notepad_docs_v2` -> `db.notepadDocs`
+- `pulseforge_notepad_docs_v2` -> `db.notepadDocs`
 
 ---
 
@@ -82,11 +82,11 @@ Implemented in `desktop-app/src/lib/supabaseSync.ts` (`SupabaseSyncEngine.sync()
 ## 5. Backup & Encrypted Export Formats (`backupEngine.ts`)
 
 Implemented in `desktop-app/src/utils/backupEngine.ts`:
-- **Plaintext Export (`flowtrack-backup-<timestamp>.json`)**: Produced by `dexie-export-import` (`exportDB(db, { prettyJson: true })`). Validated by `validateBackupSchema` checking `data.data.tables` is an array.
-- **Encrypted Export (`flowtrack-backup-<timestamp>.enc.json`)**: Wraps the plaintext JSON inside `EncryptedBackupEnvelope`:
+- **Plaintext Export (`pulseforge-backup-<timestamp>.json`)**: Produced by `dexie-export-import` (`exportDB(db, { prettyJson: true })`). Validated by `validateBackupSchema` checking `data.data.tables` is an array.
+- **Encrypted Export (`pulseforge-backup-<timestamp>.enc.json`)**: Wraps the plaintext JSON inside `EncryptedBackupEnvelope`:
   ```json
   {
-    "flowtrack_encrypted": true,
+    "pulseforge_encrypted": true,
     "version": 1,
     "algorithm": "AES-256-GCM",
     "kdf": "PBKDF2-SHA256",
@@ -99,7 +99,7 @@ Implemented in `desktop-app/src/utils/backupEngine.ts`:
 
 ---
 
-## 6. Rust `serde` Structs & SQLite DDL (`flowtrack-core` / `flowtrack-db`)
+## 6. Rust `serde` Structs & SQLite DDL (`pulseforge-core` / `pulseforge-db`)
 
 ```rust
 use serde::{Deserialize, Serialize};
@@ -216,7 +216,7 @@ pub struct ActivityEntry {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EncryptedBackupEnvelope {
-    pub flowtrack_encrypted: bool,
+    pub pulseforge_encrypted: bool,
     pub version: u32,
     pub algorithm: String, // "AES-256-GCM"
     pub kdf: String,       // "PBKDF2-SHA256"
@@ -227,7 +227,7 @@ pub struct EncryptedBackupEnvelope {
 }
 ```
 
-### 6.1 Unified Rust SQLite WAL DDL (`flowtrack-db`)
+### 6.1 Unified Rust SQLite WAL DDL (`pulseforge-db`)
 ```sql
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;

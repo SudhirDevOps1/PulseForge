@@ -35,7 +35,7 @@ export const SUBJECT_PERSONAS: SubjectPersona[] = [
     name: "General Study Coach",
     icon: "🎓",
     badge: "Academic",
-    systemPrompt: "You are FlowTrack Pro's academic AI study assistant. Provide concise, clear, and highly educational answers with memory anchors.",
+    systemPrompt: "You are PulseForge's academic AI study assistant. Provide concise, clear, and highly educational answers with memory anchors.",
   },
   {
     id: "java",
@@ -84,7 +84,7 @@ export interface ChatSession {
   messages: { role: "user" | "assistant"; content: string }[];
 }
 
-const SESSIONS_STORAGE_KEY = "flowtrack_ai_chat_sessions_v2";
+const SESSIONS_STORAGE_KEY = "pulseforge_ai_chat_sessions_v2";
 
 export type ProviderTier = "free" | "trial" | "paid";
 
@@ -167,8 +167,8 @@ function getProviderHeaders(provider: AiConfig["provider"], apiKey: string): Rec
   if (provider === "ollama" || provider === "lmstudio" || provider === "local_rules") return headers;
   if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
   if (provider === "openrouter") {
-    headers["HTTP-Referer"] = "https://flowtrack.pro";
-    headers["X-Title"] = "FlowTrack Pro";
+    headers["HTTP-Referer"] = "https://pulseforge.pro";
+    headers["X-Title"] = "PulseForge";
   }
   return headers;
 }
@@ -258,7 +258,7 @@ export function AIAssistantPage() {
   const [customPersonaPrompt, setCustomPersonaPrompt] = useState("");
 
   // Chat History Sessions State
-  const defaultWelcomeMessage = `Hello ${profile?.name || "there"}! I am your FlowTrack AI Study Assistant. I have read your study logs, goals, and profiles. Ask me anything about your study patterns, or select one of the suggested prompts below! 📚✨`;
+  const defaultWelcomeMessage = `Hello ${profile?.name || "there"}! I am your PulseForge AI Study Assistant. I have read your study logs, goals, and profiles. Ask me anything about your study patterns, or select one of the suggested prompts below! 📚✨`;
 
   const [sessionsList, setSessionsList] = useState<ChatSession[]>(() => {
     try {
@@ -463,7 +463,7 @@ export function AIAssistantPage() {
       ? customPersonaPrompt.trim()
       : activePersona.systemPrompt;
 
-    return `You are FlowTrack AI, an intelligent, empathetic, and comprehensive academic study mentor and coding architect.
+    return `You are PulseForge AI, an intelligent, empathetic, and comprehensive academic study mentor and coding architect.
 ACTIVE SUBJECT PERSONA:
 ${personaInstruction}
 
@@ -491,14 +491,14 @@ ${studyContext.recentActivity}`;
     }
 
     if (q.includes("java")) {
-      return `### ☕ Java Fundamentals & JVM Architecture\n\n**Java** is a high-level, class-based, object-oriented language based on the **WORA** (*Write Once, Run Anywhere*) principle.\n\n#### 🌟 Core Pillars:\n1. **JVM, JRE & JDK**: JDK compiles source code to Bytecode (\`.class\`); JVM executes bytecode on native hardware via JIT compilation.\n2. **OOP Foundations**: Encapsulation, Inheritance, Polymorphism, Abstraction.\n3. **Concurrency**: Multithreading, Virtual Threads (Project Loom), Synchronized blocks, ExecutorService.\n\n\`\`\`java\npublic class StudySession {\n    public static void main(String[] args) {\n        System.out.println("Keep mastering Java with FlowTrack!");\n    }\n}\n\`\`\``;
+      return `### ☕ Java Fundamentals & JVM Architecture\n\n**Java** is a high-level, class-based, object-oriented language based on the **WORA** (*Write Once, Run Anywhere*) principle.\n\n#### 🌟 Core Pillars:\n1. **JVM, JRE & JDK**: JDK compiles source code to Bytecode (\`.class\`); JVM executes bytecode on native hardware via JIT compilation.\n2. **OOP Foundations**: Encapsulation, Inheritance, Polymorphism, Abstraction.\n3. **Concurrency**: Multithreading, Virtual Threads (Project Loom), Synchronized blocks, ExecutorService.\n\n\`\`\`java\npublic class StudySession {\n    public static void main(String[] args) {\n        System.out.println("Keep mastering Java with PulseForge!");\n    }\n}\n\`\`\``;
     }
 
     if (q.includes("dsa") || q.includes("algorithm")) {
       return `### 📊 Data Structures & Algorithms (DSA) Roadmap\n\n1. **Linear Structures**: Arrays, Two-Pointer technique, HashMaps, Stacks, Queues.\n2. **Non-linear Structures**: Binary Search Trees, Heaps/Priority Queues, BFS/DFS Graphs.\n3. **Dynamic Programming**: Memoization (Top-down) vs Tabulation (Bottom-up).\n4. **Complexity Analysis**: Aim for $O(1)$ and $O(\\log n)$ access patterns where possible.`;
     }
 
-    return `### 🤖 FlowTrack AI Assistant (${activePersona.name})\n\nHello **${name}**! I am focused on your study goals:\n- **Hours Logged**: ${studyContext.totalHours}h across **${studyContext.completedCount}** focus blocks.\n- **Current Streak**: ${studyContext.dailyStreak} days.\n\nFeel free to ask any conceptual doubts, coding problems, derivations, or schedule optimizations!`;
+    return `### 🤖 PulseForge AI Assistant (${activePersona.name})\n\nHello **${name}**! I am focused on your study goals:\n- **Hours Logged**: ${studyContext.totalHours}h across **${studyContext.completedCount}** focus blocks.\n- **Current Streak**: ${studyContext.dailyStreak} days.\n\nFeel free to ask any conceptual doubts, coding problems, derivations, or schedule optimizations!`;
   };
 
   // ─── Groq Streaming Fetch ──────────────────────────────────────────
@@ -714,7 +714,7 @@ ${studyContext.recentActivity}`;
 
       // Generate offline smart response so user study flow is NEVER stopped
       const offlineReply = getLocalRuleResponse(messageToSend);
-      const combinedReply = `> ⚠️ **Provider Advisory**: ${notice}\n> *Answered via FlowTrack Local AI Study Engine so your study session is uninterrupted!*\n\n${offlineReply}`;
+      const combinedReply = `> ⚠️ **Provider Advisory**: ${notice}\n> *Answered via PulseForge Local AI Study Engine so your study session is uninterrupted!*\n\n${offlineReply}`;
 
       const finalMsgs = [...currentMsgs, { role: "assistant" as const, content: combinedReply }];
       const finalSessions = sessionsList.map(s => {

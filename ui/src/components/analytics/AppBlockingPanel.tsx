@@ -243,7 +243,7 @@ export function AppBlockingPanel() {
         setTimeout(() => setSyncStatus(null), 3000);
       }
     } else {
-      alert("System hosts sync is supported on the FlowTrack desktop app with Admin privileges.");
+      alert("System hosts sync is supported on the PulseForge desktop app with Admin privileges.");
     }
   };
 
@@ -318,7 +318,7 @@ export function AppBlockingPanel() {
             </div>
             <h2 className="text-2xl font-black text-white sm:text-3xl">Deep Focus Blocker</h2>
             <p className="text-xs text-slate-400 max-w-xl">
-              Lock out distracting processes and websites. When activated, FlowTrack Pro terminates distracting desktop apps and blocks domains in real time.
+              Lock out distracting processes and websites. When activated, PulseForge terminates distracting desktop apps and blocks domains in real time.
             </p>
           </div>
 

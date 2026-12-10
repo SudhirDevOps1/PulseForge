@@ -1,12 +1,12 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/flowtrack-core",
-    "crates/flowtrack-db",
-    "crates/flowtrack-tracker",
-    "crates/flowtrack-wakatime",
-    "crates/flowtrack-rpc",
-    "crates/flowtrack-sync",
+    "crates/pulseforge-core",
+    "crates/pulseforge-db",
+    "crates/pulseforge-tracker",
+    "crates/pulseforge-wakatime",
+    "crates/pulseforge-rpc",
+    "crates/pulseforge-sync",
     "src-tauri",
 ]
 
@@ -66,12 +66,12 @@ tauri-plugin-shell = "2"
 tauri-plugin-notification = "2"
 
 # Workspace crates
-flowtrack-core = { path = "crates/flowtrack-core" }
-flowtrack-db = { path = "crates/flowtrack-db" }
-flowtrack-tracker = { path = "crates/flowtrack-tracker" }
-flowtrack-wakatime = { path = "crates/flowtrack-wakatime" }
-flowtrack-rpc = { path = "crates/flowtrack-rpc" }
-flowtrack-sync = { path = "crates/flowtrack-sync" }
+pulseforge-core = { path = "crates/pulseforge-core" }
+pulseforge-db = { path = "crates/pulseforge-db" }
+pulseforge-tracker = { path = "crates/pulseforge-tracker" }
+pulseforge-wakatime = { path = "crates/pulseforge-wakatime" }
+pulseforge-rpc = { path = "crates/pulseforge-rpc" }
+pulseforge-sync = { path = "crates/pulseforge-sync" }
 
 [profile.release]
 opt-level = "s"

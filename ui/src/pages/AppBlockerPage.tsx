@@ -27,7 +27,7 @@ export function AppBlockerPage() {
         <div className="space-y-1">
           <strong className="text-amber-100 font-bold">Troubleshooting Tip: Google or YouTube Sign-In Issues?</strong>
           <p className="text-xs leading-relaxed text-amber-200/80">
-            Stale entries left over in your Windows hosts file (<code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">%windir%\System32\drivers\etc\hosts</code> under <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono"># --- FlowTrack Pro Blocks Start ---</code>) from previous website blocking can prevent Google or YouTube login. To clean them up, disable all website blocks above and click <strong>Sync Hosts (Admin)</strong>.
+            Stale entries left over in your Windows hosts file (<code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">%windir%\System32\drivers\etc\hosts</code> under <code className="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono"># --- PulseForge Blocks Start ---</code>) from previous website blocking can prevent Google or YouTube login. To clean them up, disable all website blocks above and click <strong>Sync Hosts (Admin)</strong>.
           </p>
         </div>
       </div>

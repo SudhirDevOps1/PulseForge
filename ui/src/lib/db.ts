@@ -8,7 +8,7 @@ export interface SyncTombstone {
   deletedAt: string;
 }
 
-export class FlowTrackDB extends Dexie {
+export class PulseForgeDB extends Dexie {
   subjects!: Table<Subject, string>;
   sessions!: Table<StudySession, string>;
   settings!: Table<AppSettings, string>;
@@ -21,7 +21,7 @@ export class FlowTrackDB extends Dexie {
   tombstones!: Table<SyncTombstone, string>;
 
   constructor() {
-    super("FlowTrackDB");
+    super("PulseForgeDB");
 
     // Version 1: Initial schema
     this.version(1).stores({
@@ -59,4 +59,4 @@ export class FlowTrackDB extends Dexie {
   }
 }
 
-export const db = new FlowTrackDB();
+export const db = new PulseForgeDB();

@@ -105,7 +105,7 @@ export function MediaSandbox({ url, activeSubjectName, color, onInteraction, isP
     }
     setResourceLoaded(true);
     setIsPlaying(true);
-    document.title = `🎬 Playing: ${cleanUrl} | ${activeSubjectName} — FlowTrack Pro`;
+    document.title = `🎬 Playing: ${cleanUrl} | ${activeSubjectName} — PulseForge`;
   };
 
   // Reset loaded state when URL changes
@@ -131,7 +131,7 @@ export function MediaSandbox({ url, activeSubjectName, color, onInteraction, isP
         currentMediaName = parts.pop() || cleanP;
       }
       if (currentMediaName) {
-        document.title = `🎬 Playing: ${currentMediaName} | ${activeSubjectName} — FlowTrack Pro`;
+        document.title = `🎬 Playing: ${currentMediaName} | ${activeSubjectName} — PulseForge`;
       }
     }
   }, [isPlaying, resourceLoaded, playlistIndex, playlist, url, activeSubjectName]);
@@ -301,12 +301,12 @@ export function MediaSandbox({ url, activeSubjectName, color, onInteraction, isP
     if (typeof window !== "undefined" && "require" in window) {
       try {
         const { ipcRenderer } = (window as any).require("electron");
-        await ipcRenderer.invoke("send-windows-toast", { title: "FlowTrack", message });
+        await ipcRenderer.invoke("send-windows-toast", { title: "PulseForge", message });
         return;
       } catch { /* ignore */ }
     }
     if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-      sendNotification("FlowTrack", { body: message, icon: "/icon-192.png" });
+      sendNotification("PulseForge", { body: message, icon: "/icon-192.png" });
     }
   };
 
@@ -340,7 +340,7 @@ export function MediaSandbox({ url, activeSubjectName, color, onInteraction, isP
     if (dataUrl && typeof window !== "undefined" && "require" in window) {
       try {
         const { ipcRenderer } = (window as any).require("electron");
-        const defaultName = `FlowTrack_Screenshot_${activeSubjectName.replace(/\s+/g, "_")}_${Date.now()}.png`;
+        const defaultName = `PulseForge_Screenshot_${activeSubjectName.replace(/\s+/g, "_")}_${Date.now()}.png`;
         const result = await ipcRenderer.invoke("save-image-dialog", {
           base64Data: dataUrl,
           defaultFilename: defaultName,
@@ -396,7 +396,7 @@ export function MediaSandbox({ url, activeSubjectName, color, onInteraction, isP
       setMediaType(isVid ? "video" : "audio");
       setResourceLoaded(true);
       setIsPlaying(true);
-      document.title = `🎬 Playing: ${file.name} | ${activeSubjectName} — FlowTrack Pro`;
+      document.title = `🎬 Playing: ${file.name} | ${activeSubjectName} — PulseForge`;
       void showToast(`📥 Playing dropped file: ${file.name}`);
     }
   };
@@ -414,7 +414,7 @@ export function MediaSandbox({ url, activeSubjectName, color, onInteraction, isP
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center rounded-2xl bg-cyan-950/90 backdrop-blur-md border-2 border-dashed border-cyan-400 p-6 text-center shadow-2xl animate-pulse">
           <Upload className="w-12 h-12 text-cyan-400 mb-3 animate-bounce" />
           <h3 className="text-lg font-bold text-white">Drop Video / Audio File Here</h3>
-          <p className="text-xs text-cyan-200 mt-1">FlowTrack will instantly stream and play your local study media file!</p>
+          <p className="text-xs text-cyan-200 mt-1">PulseForge will instantly stream and play your local study media file!</p>
         </div>
       )}
       {/* Hidden local file input for Web Browser Mode */}

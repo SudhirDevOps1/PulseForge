@@ -1,16 +1,16 @@
 {
   "name": "pulseforge-ui",
   "description": "PulseForge – Rust + Tauri 2 Study & Productivity Suite",
-  "author": "FlowTrack Community <https://github.com/SudhirDevOps1>",
-  "homepage": "https://github.com/SudhirDevOps1/FlowTrack-Pro",
+  "author": "PulseForge Community <https://github.com/SudhirDevOps1>",
+  "homepage": "https://github.com/SudhirDevOps1/PulseForge",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SudhirDevOps1/FlowTrack-Pro.git"
+    "url": "https://github.com/SudhirDevOps1/PulseForge.git"
   },
   "private": true,
   "version": "0.6.0",
-  "main": "electron.js",
-  "type": "commonjs",
+  "packageManager": "pnpm@12.10.1",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

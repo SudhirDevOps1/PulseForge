@@ -14,7 +14,7 @@ describe("Markdown Standup & Review Generator (Commit F2)", () => {
       flashcardStats: { reviewed: 25, retentionRate: 0.92, leeches: 1 },
     });
 
-    expect(md).toContain("# 📊 FlowTrack Pro Productivity Review");
+    expect(md).toContain("# 📊 PulseForge Productivity Review");
     expect(md).toContain("2h 0m");
     expect(md).toContain("88/100 pts");
     expect(md).toContain("- [x] Finish Graph BFS algorithm");

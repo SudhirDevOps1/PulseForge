@@ -60,7 +60,7 @@ export function useTimer() {
         if (inactiveMs >= 10 * 60 * 1000) { // 10 minutes
           void state.pauseSession();
           if (state.notificationsEnabled && typeof Notification !== "undefined" && Notification.permission === "granted") {
-            sendNotification("FlowTrack - Inactivity Auto-Pause", {
+            sendNotification("PulseForge - Inactivity Auto-Pause", {
               body: "Your study session was auto-paused due to 10 minutes of inactivity. Stay focused! 🔒",
               icon: "/icon-192.png",
             });
@@ -82,7 +82,7 @@ export function useTimer() {
             if (idleMs >= 5 * 60 * 1000) {
               void state.pauseSession();
               if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-                sendNotification("FlowTrack - AFK Idle Auto-Pause 💤", {
+                sendNotification("PulseForge - AFK Idle Auto-Pause 💤", {
                   body: "Timer paused: You were away from your desk for over 5 minutes. Resume whenever you are back to study!",
                   icon: "/icon-192.png",
                 });
@@ -103,7 +103,7 @@ export function useTimer() {
             playCompletionSound();
             if (state.notificationsEnabled && typeof Notification !== "undefined") {
               const subjectName = state.subjects.find(s => s.id === activeSession.subjectId)?.name || "Subject";
-              const title = "FlowTrack - Study Target Reached! 🎉";
+              const title = "PulseForge - Study Target Reached! 🎉";
               const body = `Congratulations! You have completed your planned study target of ${activeSession.plannedMinutes} minutes for ${subjectName}.`;
 
               if (Notification.permission === "granted") {

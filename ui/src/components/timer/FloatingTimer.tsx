@@ -82,7 +82,7 @@ export function FloatingTimer({ subject, elapsed, remaining, progress, onHeartbe
 
     context.fillStyle = "#a5b4fc";
     context.font = "600 18px Inter, Arial, sans-serif";
-    context.fillText("FLOWTRACK", 32, 46);
+    context.fillText("PULSEFORGE", 32, 46);
 
     if (liveTime) {
       context.fillStyle = "#94a3b8";
@@ -94,7 +94,7 @@ export function FloatingTimer({ subject, elapsed, remaining, progress, onHeartbe
 
     context.fillStyle = "#ffffff";
     context.font = "700 28px Inter, Arial, sans-serif";
-    const safeSubject = subject || "FlowTrack";
+    const safeSubject = subject || "PulseForge";
     const title = safeSubject.length > 22 ? `${safeSubject.slice(0, 22)}…` : safeSubject;
     context.fillText(title, 32, 84);
 
@@ -151,7 +151,7 @@ export function FloatingTimer({ subject, elapsed, remaining, progress, onHeartbe
       <div style="height:100%;padding:16px;background:linear-gradient(135deg,#0f172a,#111827,#1e1b4b);color:#fff;font-family:Inter,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;">
           <div>
-            <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a5b4fc;">FlowTrack</div>
+            <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a5b4fc;">PulseForge</div>
             <div style="font-size:20px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;">${subject}</div>
           </div>
           <div style="text-align:right;font-size:12px;color:#94a3b8;font-weight:500;">
@@ -315,7 +315,7 @@ export function FloatingTimer({ subject, elapsed, remaining, progress, onHeartbe
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-indigo-200">FlowTrack</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-indigo-200">PulseForge</p>
               <p className="max-w-40 truncate text-sm text-slate-200">{subject}</p>
             </div>
             <button

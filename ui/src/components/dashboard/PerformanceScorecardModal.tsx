@@ -85,9 +85,9 @@ export function PerformanceScorecardModal({ isOpen: controlledIsOpen, onClose: c
     const today = new Date();
     const currentWeekKey = format(today, "yyyy-'w'w");
     try {
-      localStorage.setItem("flowtrack_weekly_scorecard_done", currentWeekKey);
+      localStorage.setItem("pulseforge_weekly_scorecard_done", currentWeekKey);
       if (notes.trim()) {
-        localStorage.setItem(`flowtrack_scorecard_note_${currentWeekKey}`, notes.trim());
+        localStorage.setItem(`pulseforge_scorecard_note_${currentWeekKey}`, notes.trim());
       }
     } catch {}
     setSaved(true);

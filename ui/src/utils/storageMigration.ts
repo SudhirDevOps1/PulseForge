@@ -2,10 +2,10 @@ import { db } from "../lib/db";
 import type { MindNode, MindMapRelationship, MindMapDoc, StickyBoardDoc } from "../types/models";
 import type { StickyNote, BoardFrame, BoardConnector, NotepadDoc } from "../types/notes";
 
-export const MIGRATION_FLAG_KEY = "flowtrack_storage_migration_v2";
-export const LEGACY_MINDMAP_KEY = "flowtrack_pro_mindmap_nodes_v2";
+export const MIGRATION_FLAG_KEY = "pulseforge_storage_migration_v2";
+export const LEGACY_MINDMAP_KEY = "pulseforge_pro_mindmap_nodes_v2";
 export const LEGACY_STICKY_KEY = "workspace_sticky_notes";
-export const LEGACY_NOTEPAD_KEY = "flowtrack_notepad_docs_v2";
+export const LEGACY_NOTEPAD_KEY = "pulseforge_notepad_docs_v2";
 
 export const DEFAULT_MAP_ID = "default_mindmap";
 export const DEFAULT_BOARD_ID = "default_board";

@@ -53,7 +53,7 @@ function PomodoroSettingsPanel() {
 
   const [breakSettings, setBreakSettings] = useState(() => {
     try {
-      const saved = localStorage.getItem("flowtrack_break_settings");
+      const saved = localStorage.getItem("pulseforge_break_settings");
       return saved ? JSON.parse(saved) : {
         eyeCare2020Enabled: true,
         continuousFocus50Enabled: true,
@@ -73,7 +73,7 @@ function PomodoroSettingsPanel() {
   const updateBreakSetting = (key: string, value: boolean) => {
     setBreakSettings((prev: any) => {
       const next = { ...prev, [key]: value };
-      localStorage.setItem("flowtrack_break_settings", JSON.stringify(next));
+      localStorage.setItem("pulseforge_break_settings", JSON.stringify(next));
       return next;
     });
   };
@@ -199,7 +199,7 @@ function PomodoroSettingsPanel() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h4 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
-              <span>🧘 FlowTrack Ergonomic Rest & 20-20-20 Synthesizer</span>
+              <span>🧘 PulseForge Ergonomic Rest & 20-20-20 Synthesizer</span>
             </h4>
             <p className="text-xs text-slate-400 mt-0.5">
               Ergonomic eye-care rules, scheduled physical micro-stretches & harmonic audio chimes.
@@ -425,13 +425,13 @@ export function SettingsPage() {
   const [isImportingDb, setIsImportingDb] = useState(false);
   const fullBackupFileRef = useRef<HTMLInputElement>(null);
   const [isAlwaysOnTop, setIsAlwaysOnTop] = useState(() => {
-    return localStorage.getItem("flowtrack_always_on_top") === "true";
+    return localStorage.getItem("pulseforge_always_on_top") === "true";
   });
   const [isCompactFloating, setIsCompactFloating] = useState(() => {
-    return localStorage.getItem("flowtrack_compact_floating") === "true";
+    return localStorage.getItem("pulseforge_compact_floating") === "true";
   });
   const [afkThreshold, setAfkThreshold] = useState<number>(() => {
-    return Number(localStorage.getItem("flowtrack_afk_threshold")) || 120;
+    return Number(localStorage.getItem("pulseforge_afk_threshold")) || 120;
   });
 
   useEffect(() => {
@@ -446,23 +446,23 @@ export function SettingsPage() {
     }
   }, []);
   const [isOpenAtLogin, setIsOpenAtLogin] = useState(() => {
-    return localStorage.getItem("flowtrack_open_at_login") === "true";
+    return localStorage.getItem("pulseforge_open_at_login") === "true";
   });
   const [discordRpcEnabled, setDiscordRpcEnabled] = useState(() => {
-    return localStorage.getItem("flowtrack_discord_rpc_enabled") === "true";
+    return localStorage.getItem("pulseforge_discord_rpc_enabled") === "true";
   });
   const [discordMaskSubject, setDiscordMaskSubject] = useState(() => {
-    return localStorage.getItem("flowtrack_discord_mask_subject") === "true";
+    return localStorage.getItem("pulseforge_discord_mask_subject") === "true";
   });
 
   const [supabaseEnabled, setSupabaseEnabled] = useState(() => {
-    return localStorage.getItem("flowtrack_supabase_enabled") === "true";
+    return localStorage.getItem("pulseforge_supabase_enabled") === "true";
   });
   const [supabaseUrl, setSupabaseUrl] = useState(() => {
-    return localStorage.getItem("flowtrack_supabase_url") || "";
+    return localStorage.getItem("pulseforge_supabase_url") || "";
   });
   const [supabaseAnonKey, setSupabaseAnonKey] = useState(() => {
-    return localStorage.getItem("flowtrack_supabase_anon_key") || "";
+    return localStorage.getItem("pulseforge_supabase_anon_key") || "";
   });
   const [isSupabaseTesting, setIsSupabaseTesting] = useState(false);
   const [isSupabaseSyncing, setIsSupabaseSyncing] = useState(false);
@@ -487,15 +487,15 @@ export function SettingsPage() {
     });
   }, [supabaseEnabled, supabaseUrl, supabaseAnonKey]);
   const [isEnhancedAdBlock, setIsEnhancedAdBlock] = useState(() => {
-    return localStorage.getItem("flowtrack_enhanced_adblock") === "true";
+    return localStorage.getItem("pulseforge_enhanced_adblock") === "true";
   });
   const [allowInsecureContent, setAllowInsecureContent] = useState(() => {
-    return localStorage.getItem("flowtrack_webview_allow_insecure") !== "false";
+    return localStorage.getItem("pulseforge_webview_allow_insecure") !== "false";
   });
   const [installedExtensions, setInstalledExtensions] = useState<any[]>([]);
 
   const [isWebviewAdBlock, setIsWebviewAdBlock] = useState(() => {
-    return localStorage.getItem("flowtrack_webview_adblock") !== "false";
+    return localStorage.getItem("pulseforge_webview_adblock") !== "false";
   });
 
   useEffect(() => {
@@ -504,22 +504,22 @@ export function SettingsPage() {
         if (res?.success && res.settings) {
           if (typeof res.settings.alwaysOnTop === "boolean") {
             setIsAlwaysOnTop(res.settings.alwaysOnTop);
-            localStorage.setItem("flowtrack_always_on_top", String(res.settings.alwaysOnTop));
+            localStorage.setItem("pulseforge_always_on_top", String(res.settings.alwaysOnTop));
           }
           if (typeof res.settings.compactFloating === "boolean") {
             setIsCompactFloating(res.settings.compactFloating);
-            localStorage.setItem("flowtrack_compact_floating", String(res.settings.compactFloating));
+            localStorage.setItem("pulseforge_compact_floating", String(res.settings.compactFloating));
           }
           if (typeof res.settings.openAtLogin === "boolean") {
             setIsOpenAtLogin(res.settings.openAtLogin);
-            localStorage.setItem("flowtrack_open_at_login", String(res.settings.openAtLogin));
+            localStorage.setItem("pulseforge_open_at_login", String(res.settings.openAtLogin));
           }
           (window as any).electron.ipcRenderer?.invoke?.("get-installed-extensions").then((exts: any) => {
           if (Array.isArray(exts)) setInstalledExtensions(exts);
         }).catch(() => {});
         if (typeof res.settings.webviewAdBlock === "boolean") {
             setIsWebviewAdBlock(res.settings.webviewAdBlock);
-            localStorage.setItem("flowtrack_webview_adblock", String(res.settings.webviewAdBlock));
+            localStorage.setItem("pulseforge_webview_adblock", String(res.settings.webviewAdBlock));
           }
         }
       });
@@ -610,7 +610,7 @@ export function SettingsPage() {
                 onChange={(e) => {
                   const isChecked = e.target.checked;
                   setIsAlwaysOnTop(isChecked);
-                  localStorage.setItem("flowtrack_always_on_top", String(isChecked));
+                  localStorage.setItem("pulseforge_always_on_top", String(isChecked));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     (window as any).electron.ipcRenderer?.invoke?.("toggle-always-on-top", { flag: isChecked, compact: isCompactFloating });
                   }
@@ -621,7 +621,7 @@ export function SettingsPage() {
               📌 Always-On-Top Floating Mode
             </label>
             <p className="text-xs text-slate-400 pl-8">
-              Keep FlowTrack window floating above VS Code, Zoom, or PDF lectures.
+              Keep PulseForge window floating above VS Code, Zoom, or PDF lectures.
             </p>
           </div>
 
@@ -636,7 +636,7 @@ export function SettingsPage() {
                 onChange={async (e) => {
                   const val = Number(e.target.value);
                   setAfkThreshold(val);
-                  localStorage.setItem("flowtrack_afk_threshold", String(val));
+                  localStorage.setItem("pulseforge_afk_threshold", String(val));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     await (window as any).electron.ipcRenderer?.invoke?.("save-desktop-settings", { afkThresholdSeconds: val });
                   }
@@ -664,7 +664,7 @@ export function SettingsPage() {
                 onChange={(e) => {
                   const isChecked = e.target.checked;
                   setIsCompactFloating(isChecked);
-                  localStorage.setItem("flowtrack_compact_floating", String(isChecked));
+                  localStorage.setItem("pulseforge_compact_floating", String(isChecked));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     (window as any).electron.ipcRenderer?.invoke?.("toggle-always-on-top", { flag: isAlwaysOnTop, compact: isChecked });
                   }
@@ -688,7 +688,7 @@ export function SettingsPage() {
                 onChange={(e) => {
                   const isChecked = e.target.checked;
                   setIsOpenAtLogin(isChecked);
-                  localStorage.setItem("flowtrack_open_at_login", String(isChecked));
+                  localStorage.setItem("pulseforge_open_at_login", String(isChecked));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     (window as any).electron.ipcRenderer?.invoke?.("set-open-at-login", { openAtLogin: isChecked });
                   }
@@ -728,7 +728,7 @@ export function SettingsPage() {
                 onClick={() => {
                   if (typeof window !== "undefined" && (window as any).electron) {
                     (window as any).electron.ipcRenderer?.invoke?.("send-windows-toast", {
-                      title: "FlowTrack Pro Alert",
+                      title: "PulseForge Alert",
                       message: "Windows Native Balloon Toast Notifications are active!"
                     });
                     showMessage("Test Windows Toast sent to System Tray!");
@@ -753,7 +753,7 @@ export function SettingsPage() {
                 onChange={(e) => {
                   const isChecked = e.target.checked;
                   setIsWebviewAdBlock(isChecked);
-                  localStorage.setItem("flowtrack_webview_adblock", String(isChecked));
+                  localStorage.setItem("pulseforge_webview_adblock", String(isChecked));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     (window as any).electron.ipcRenderer?.invoke?.("save-desktop-settings", { webviewAdBlock: isChecked });
                   }
@@ -800,7 +800,7 @@ export function SettingsPage() {
           <div>
             <strong className="text-amber-100 font-semibold">Troubleshooting Tip: Google or YouTube Sign-In Issues?</strong>
             <p className="mt-0.5 text-[11px] leading-relaxed text-amber-200/80">
-              Stale entries left over in your Windows hosts file (<code className="px-1 py-0.5 rounded bg-black/40 text-amber-300">%windir%\System32\drivers\etc\hosts</code> under <code className="px-1 py-0.5 rounded bg-black/40 text-amber-300"># --- FlowTrack Pro Blocks Start ---</code>) from previous website blocks can prevent Google or YouTube login. To clean them up, disable all website blocks in App Blocker and click <strong>Sync Hosts File</strong>.
+              Stale entries left over in your Windows hosts file (<code className="px-1 py-0.5 rounded bg-black/40 text-amber-300">%windir%\System32\drivers\etc\hosts</code> under <code className="px-1 py-0.5 rounded bg-black/40 text-amber-300"># --- PulseForge Blocks Start ---</code>) from previous website blocks can prevent Google or YouTube login. To clean them up, disable all website blocks in App Blocker and click <strong>Sync Hosts File</strong>.
             </p>
           </div>
         </div>
@@ -844,7 +844,7 @@ export function SettingsPage() {
                 onChange={async (e) => {
                   const isChecked = e.target.checked;
                   setDiscordRpcEnabled(isChecked);
-                  localStorage.setItem("flowtrack_discord_rpc_enabled", String(isChecked));
+                  localStorage.setItem("pulseforge_discord_rpc_enabled", String(isChecked));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     await (window as any).electron.ipcRenderer?.invoke?.("discord-update-settings", { enabled: isChecked });
                   }
@@ -862,7 +862,7 @@ export function SettingsPage() {
                 onChange={async (e) => {
                   const isChecked = e.target.checked;
                   setDiscordMaskSubject(isChecked);
-                  localStorage.setItem("flowtrack_discord_mask_subject", String(isChecked));
+                  localStorage.setItem("pulseforge_discord_mask_subject", String(isChecked));
                   if (typeof window !== "undefined" && (window as any).electron) {
                     await (window as any).electron.ipcRenderer?.invoke?.("discord-update-settings", { maskSubjectNames: isChecked });
                   }
@@ -886,7 +886,7 @@ export function SettingsPage() {
                     showMessage(res?.enabled ? "⏳ Discord desktop client not detected or launching..." : "ℹ️ Discord RPC is disabled. Check the toggle above to enable.");
                   }
                 } else {
-                  showMessage("ℹ️ Discord RPC requires the FlowTrack Pro desktop application.");
+                  showMessage("ℹ️ Discord RPC requires the PulseForge desktop application.");
                 }
               }}
               className="px-3 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-medium transition-all"
@@ -911,7 +911,7 @@ export function SettingsPage() {
                   <h3 className="text-xl font-bold text-white">Editor & Coding Integration</h3>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Port 7777 (FlowTrack IDE Pulse Engine)
+                    Port 7777 (PulseForge IDE Pulse Engine)
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-slate-400">
@@ -977,7 +977,7 @@ export function SettingsPage() {
                   onClick={() => {
                     const cfg = `[settings]\napi_key = 00000000-0000-4000-8000-000000000000\napi_url = http://127.0.0.1:7777/api/v1\n`;
                     navigator.clipboard.writeText(cfg);
-                    showMessage("📋 FlowTrack IDE config snippet copied to clipboard!");
+                    showMessage("📋 PulseForge IDE config snippet copied to clipboard!");
                   }}
                   successText="Config Copied!"
                 >
@@ -1005,7 +1005,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                     showMessage(`⚠️ Failed: ${res?.error || "Could not write ~/.wakatime.cfg"}`);
                   }
                 } catch {
-                  showMessage("⚠️ Auto-config requires FlowTrack Pro desktop app.");
+                  showMessage("⚠️ Auto-config requires PulseForge desktop app.");
                 }
               }}
               successText="Configured ~/.wakatime.cfg!"
@@ -1354,7 +1354,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                     filename,
                     "application/json",
                     [
-                      { name: "FlowTrack Database Backup", extensions: ["json"] },
+                      { name: "PulseForge Database Backup", extensions: ["json"] },
                       { name: "All Files", extensions: ["*"] }
                     ]
                   );
@@ -1448,7 +1448,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                 }
 
                 const exportRes = await exportData({
-                  app: "FlowTrack",
+                  app: "PulseForge",
                   exportedAt: new Date().toISOString(),
                   subjects,
                   sessions,
@@ -1494,7 +1494,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                       }
                     }
                     void loadDbStats();
-                    if (typeof window !== "undefined") window.dispatchEvent(new Event("flowtrack_data_imported"));
+                    if (typeof window !== "undefined") window.dispatchEvent(new Event("pulseforge_data_imported"));
                     showMessage("Backup imported successfully.");
                     if (fileRef.current) fileRef.current.value = "";
                   });
@@ -1704,7 +1704,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                   const isChecked = e.target.checked;
                   setSupabaseEnabled(isChecked);
                   supabaseSync.updateConfig({ enabled: isChecked });
-                  localStorage.setItem("flowtrack_supabase_enabled", String(isChecked));
+                  localStorage.setItem("pulseforge_supabase_enabled", String(isChecked));
                   showMessage(isChecked ? "⚡ Supabase Sync Enabled!" : "Supabase Sync Disabled.");
                 }}
                 className="h-5 w-5 rounded border-emerald-400 bg-slate-800 text-emerald-500 focus:ring-0 cursor-pointer"
@@ -1726,7 +1726,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                   const val = e.target.value;
                   setSupabaseUrl(val);
                   supabaseSync.updateConfig({ url: val });
-                  localStorage.setItem("flowtrack_supabase_url", val);
+                  localStorage.setItem("pulseforge_supabase_url", val);
                 }}
                 placeholder="https://xyzcompany.supabase.co"
                 className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
@@ -1742,7 +1742,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                   const val = e.target.value;
                   setSupabaseAnonKey(val);
                   supabaseSync.updateConfig({ anonKey: val });
-                  localStorage.setItem("flowtrack_supabase_anon_key", val);
+                  localStorage.setItem("pulseforge_supabase_anon_key", val);
                 }}
                 placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
                 className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
@@ -1825,7 +1825,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
                   await Notification.requestPermission();
                 }
                 if (Notification.permission === "granted") {
-                  new Notification("FlowTrack Pro", {
+                  new Notification("PulseForge", {
                     body: "🔔 Notifications and sound alerts are working perfectly!",
                     icon: "/icon.png"
                   });
@@ -1972,10 +1972,10 @@ api_url = http://127.0.0.1:7777/api/v1`}
         <Panel className="space-y-4">
           <div>
             <h3 className="text-xl font-semibold text-white flex items-center gap-2.5">
-              <Laptop className="w-5 h-5 text-indigo-400" /> FlowTrack Pro Desktop App
+              <Laptop className="w-5 h-5 text-indigo-400" /> PulseForge Desktop App
             </h3>
             <p className="mt-1 text-sm text-slate-400">
-              100% Offline & Native Electron Desktop Application. Your data stays 100% private on your machine.
+              100% Offline & Native Desktop Application. Your data stays 100% private on your machine.
             </p>
           </div>
           <div className="flex gap-3">
@@ -2004,7 +2004,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
             </div>
             <div className="flex gap-2">
               <a
-                href="https://github.com/SudhirDevOps1/FlowTrack-Pro.git"
+                href="https://github.com/SudhirDevOps1/PulseForge.git"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 hover:border-cyan-500/50 transition-all duration-200"
@@ -2014,7 +2014,7 @@ api_url = http://127.0.0.1:7777/api/v1`}
             </div>
           </div>
           <p className="text-sm text-slate-400 leading-relaxed">
-            FlowTrack Pro is developed by <strong className="text-white font-semibold">SudhirDevOps1</strong> with a strict privacy-first architecture. It features fully offline operations, enterprise-grade native tracking, and dual-layer hybrid inactivity engines.
+            PulseForge is developed by <strong className="text-white font-semibold">SudhirDevOps1</strong> with a strict privacy-first architecture. It features fully offline operations, enterprise-grade native tracking, and dual-layer hybrid inactivity engines.
           </p>
         </Panel>
       </div>
@@ -2067,13 +2067,13 @@ api_url = http://127.0.0.1:7777/api/v1`}
                 if ((db as any).mindMaps) await (db as any).mindMaps.clear();
                 if ((db as any).boards) await (db as any).boards.clear();
                 if ((db as any).notepadDocs) await (db as any).notepadDocs.clear();
-                localStorage.removeItem("flowtrack_tasks_view_mode");
-                localStorage.removeItem("flowtrack_eisenhower_quadrants");
-                localStorage.removeItem("flowtrack_study_scheduler_goals_v1");
-                localStorage.removeItem("flowtrack_exams_v1");
-                localStorage.removeItem("flowtrack_active_plan");
+                localStorage.removeItem("pulseforge_tasks_view_mode");
+                localStorage.removeItem("pulseforge_eisenhower_quadrants");
+                localStorage.removeItem("pulseforge_study_scheduler_goals_v1");
+                localStorage.removeItem("pulseforge_exams_v1");
+                localStorage.removeItem("pulseforge_active_plan");
                 localStorage.removeItem("app_block_rules");
-                if (typeof window !== "undefined") window.dispatchEvent(new Event("flowtrack_data_imported"));
+                if (typeof window !== "undefined") window.dispatchEvent(new Event("pulseforge_data_imported"));
                 void loadDbStats();
                 showMessage("All data cleared! Reloading...");
                 setTimeout(() => window.location.reload(), 1000);
@@ -2099,14 +2099,14 @@ function UpdateChecker({ showMessage }: { showMessage: (msg: string) => void }) 
   const [updateStatus, setUpdateStatus]     = useState<string>("idle"); // idle | checking | available | downloading | downloaded | error | not-available
   const [newVersion, setNewVersion]         = useState<string | null>(null);
   const [downloadProgress, setDownloadProgress] = useState<number>(0);
-  const [updateUrl, setUpdateUrl]           = useState("https://github.com/SudhirDevOps1/FlowTrack-Pro/releases");
+  const [updateUrl, setUpdateUrl]           = useState("https://github.com/SudhirDevOps1/PulseForge/releases");
   const [directDownloadUrl, setDirectDownloadUrl] = useState<string | null>(null);
 
   const isElectron = typeof window !== "undefined" && !!(window as any).electron;
 
   const handleGitHubApiCheck = async () => {
     try {
-      const res = await fetch("https://api.github.com/repos/SudhirDevOps1/FlowTrack-Pro/releases/latest");
+      const res = await fetch("https://api.github.com/repos/SudhirDevOps1/PulseForge/releases/latest");
       if (res.ok) {
         const data = await res.json();
         const tag = (data.tag_name || "").replace(/^v/, "");
@@ -2123,11 +2123,11 @@ function UpdateChecker({ showMessage }: { showMessage: (msg: string) => void }) 
           showMessage(`🎁 New Update Available: v${tag}!`);
         } else {
           setUpdateStatus("not-available");
-          showMessage("✅ FlowTrack is up to date.");
+          showMessage("✅ PulseForge is up to date.");
         }
       } else {
         setUpdateStatus("idle");
-        showMessage("✅ FlowTrack is up to date.");
+        showMessage("✅ PulseForge is up to date.");
       }
     } catch {
       setUpdateStatus("idle");
@@ -2155,7 +2155,7 @@ function UpdateChecker({ showMessage }: { showMessage: (msg: string) => void }) 
       } else if (data.status === "available") {
         showMessage(`🎁 New update v${data.version} found! Downloading in background...`);
       } else if (data.status === "not-available") {
-        showMessage("✅ FlowTrack is up to date.");
+        showMessage("✅ PulseForge is up to date.");
       } else if (data.status === "error") {
         handleGitHubApiCheck();
       }

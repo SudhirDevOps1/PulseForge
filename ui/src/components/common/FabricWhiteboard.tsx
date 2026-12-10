@@ -694,7 +694,7 @@ export function renderMarkdownCardCanvas(
   // Header subtitle
   ctx.fillStyle = "#64748b";
   ctx.font = `11px ${CARD_FONT_SANS}`;
-  ctx.fillText(`FlowTrack Study Card • ${new Date().toLocaleDateString()}`, padding, padding + 40);
+  ctx.fillText(`PulseForge Study Card • ${new Date().toLocaleDateString()}`, padding, padding + 40);
 
   // Divider
   ctx.strokeStyle = "#1e293b";
@@ -3241,7 +3241,7 @@ export function FabricWhiteboard({
     }
     const dateStr = new Date().toISOString().slice(0, 10);
     const suffix = extra ? `_${extra}` : "";
-    return `FlowTrack_Whiteboard_${label}${suffix}_${dateStr}.${extension}`;
+    return `PulseForge_Whiteboard_${label}${suffix}_${dateStr}.${extension}`;
   };
 
   /* --- Import / export ------------------------------------------------ */

@@ -1,6 +1,6 @@
-# FlowTrack Pro — System Architecture & Rust Rebuild Specification
+# PulseForge — System Architecture & Rust Rebuild Specification
 
-This document reverse-engineers the runtime, desktop shell, IPC, tracking, networking, and security architecture of **FlowTrack Pro** (`d:\coding project\FlowTrack-Pro`) as a 1:1 blueprint for rebuilding the system in **Rust** (primary target: **Tauri 2.x + Rust Core**, with notes for a pure-Rust UI such as `egui` or `dioxus`).
+This document reverse-engineers the runtime, desktop shell, IPC, tracking, networking, and security architecture of **PulseForge** (`d:\coding project\PulseForge`) as a 1:1 blueprint for rebuilding the system in **Rust** (primary target: **Tauri 2.x + Rust Core**, with notes for a pure-Rust UI such as `egui` or `dioxus`).
 
 Every file path, symbol name, port, pipe path, and timing constant below is verified directly against the current repository.
 
@@ -9,13 +9,13 @@ Every file path, symbol name, port, pipe path, and timing constant below is veri
 ## 1. Current vs. Target System Architecture
 
 ### 1.1 Current Polyglot Architecture
-Currently, FlowTrack Pro is split across three runtimes (`AGENTS.md`):
+Currently, PulseForge is split across three runtimes (`AGENTS.md`):
 - **Desktop Shell (`desktop-app/electron.js`, `desktop-app/preload.js`)**: Electron 43 main process + Chromium renderer running React 19 + Vite (`src/main.tsx`). Uses `desktop-app/win-tracker.exe` (compiled from `desktop-app/win-tracker.cs`) for Win32 foreground window polling, `electron-main/wakatime-receiver.js` on `127.0.0.1:7777`, `electron-main/discord-rpc.js` over named pipes, `electron-main/tracker-math.js` for segment splitting/merging, `electron-main/browser-shield.js`, and `electron-main/download-manager.js`.
 - **Web Build (`web-app/`)**: Byte-identical `src/` UI (`npm run check:parity`) running in a standard browser with isomorphic `isElectron()` guards.
 - **Optional Python Backend (`web-app/backend.py`)**: `ThreadingHTTPServer` on `localhost:5001` backed by SQLite WAL (`Store` + `AppAnalytics`), `pywin32`/`psutil` (Windows), `osascript`/`ioreg` (macOS), or `xdotool`/`xprintidle` (Linux).
 
 ### 1.2 Target Rust Architecture (Tauri 2.x + Rust Core)
-In the Rust rebuild, the Electron main process, `win-tracker.exe`, and `web-app/backend.py` consolidate into a single memory-safe Rust core binary (`flowtrack-desktop` + workspace crates) hosting the existing React 19 UI inside Tauri 2.x's native WebView (WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS).
+In the Rust rebuild, the Electron main process, `win-tracker.exe`, and `web-app/backend.py` consolidate into a single memory-safe Rust core binary (`pulseforge-desktop` + workspace crates) hosting the existing React 19 UI inside Tauri 2.x's native WebView (WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS).
 
 ```mermaid
 flowchart TB
@@ -25,14 +25,14 @@ flowchart TB
         Dexie["Local DB Client (Tauri IPC / IndexedDB)"]
     end
 
-    subgraph Core["Rust Core Workspace (flowtrack-desktop)"]
+    subgraph Core["Rust Core Workspace (pulseforge-desktop)"]
         Cmds["Tauri Commands & Event Bus"]
-        Tracker["flowtrack-tracker (Eco-Loop + Win32/X11/Cocoa)"]
-        DB["flowtrack-db (SQLite WAL + File Logs)"]
-        Waka["flowtrack-wakatime (axum 127.0.0.1:7777)"]
+        Tracker["pulseforge-tracker (Eco-Loop + Win32/X11/Cocoa)"]
+        DB["pulseforge-db (SQLite WAL + File Logs)"]
+        Waka["pulseforge-wakatime (axum 127.0.0.1:7777)"]
         Rest["Optional REST Server (127.0.0.1:5001)"]
-        RPC["flowtrack-rpc (Discord Named Pipe)"]
-        Sync["flowtrack-sync (Supabase LWW + AES-256-GCM)"]
+        RPC["pulseforge-rpc (Discord Named Pipe)"]
+        Sync["pulseforge-sync (Supabase LWW + AES-256-GCM)"]
         Sec["Security & Proxy Guard (reqwest)"]
     end
 
@@ -61,7 +61,7 @@ flowchart TB
 
 ### 1.3 Pure-Rust UI Alternative Notes (`egui` / `dioxus`)
 If targeting a zero-WebView pure-Rust binary:
-- **`flowtrack-core`**, **`flowtrack-tracker`**, **`flowtrack-db`**, **`flowtrack-wakatime`**, **`flowtrack-rpc`**, and **`flowtrack-sync`** remain 100% unchanged; only **`flowtrack-desktop`** swaps Tauri's `#[tauri::command]` transport for direct `tokio::sync::mpsc` / `watch` channels into the UI event loop.
+- **`pulseforge-core`**, **`pulseforge-tracker`**, **`pulseforge-db`**, **`pulseforge-wakatime`**, **`pulseforge-rpc`**, and **`pulseforge-sync`** remain 100% unchanged; only **`pulseforge-desktop`** swaps Tauri's `#[tauri::command]` transport for direct `tokio::sync::mpsc` / `watch` channels into the UI event loop.
 - **Tauri 2.x** is the primary target because it preserves 100% of the React 19 UI, Fabric.js v6 canvas, Mermaid, LaTeX-to-MathML, and `WebPortalsPage` embedded browser views while eliminating Chromium's multi-process RAM overhead (~128 MB V8 heap cap + Electron runtime).
 
 ---
@@ -69,16 +69,16 @@ If targeting a zero-WebView pure-Rust binary:
 ## 2. Rust Cargo Workspace Layout
 
 ```text
-flowtrack-rs/
+PulseForge/
 ├── Cargo.toml                     # Workspace manifest (resolver = "2")
 └── crates/
-    ├── flowtrack-core/            # Shared domain models, tracker math (FNV-1a hash8, splitSegment, mergeDayEntries), config, error types
-    ├── flowtrack-tracker/         # Adaptive Eco-Loop poller, Win32/macOS/Linux foreground window + idle time, app blocker enforcement
-    ├── flowtrack-db/              # SQLite WAL store (rusqlite/sqlx), daily JSON atomic log writer, 2,000-entry ring buffer, AES-256-GCM backup
-    ├── flowtrack-wakatime/        # axum loopback server (127.0.0.1:7777), DNS-rebinding guard, ActivityWatch /api/0/buckets, 180-day purge
-    ├── flowtrack-rpc/             # Pure-Rust Discord IPC named pipe / Unix socket client with 15s rate-limiter & privacy masking
-    ├── flowtrack-sync/            # Supabase PostgREST LWW sync engine + tombstone replication + secure-proxy-fetch host whitelist
-    └── flowtrack-desktop/         # Tauri 2.x shell: windows (main + PiP), tray, global shortcuts, autostart, updater, IPC command bindings
+    ├── pulseforge-core/            # Shared domain models, tracker math (FNV-1a hash8, splitSegment, mergeDayEntries), config, error types
+    ├── pulseforge-tracker/         # Adaptive Eco-Loop poller, Win32/macOS/Linux foreground window + idle time, app blocker enforcement
+    ├── pulseforge-db/              # SQLite WAL store (rusqlite/sqlx), daily JSON atomic log writer, 2,000-entry ring buffer, AES-256-GCM backup
+    ├── pulseforge-wakatime/        # axum loopback server (127.0.0.1:7777), DNS-rebinding guard, ActivityWatch /api/0/buckets, 180-day purge
+    ├── pulseforge-rpc/             # Pure-Rust Discord IPC named pipe / Unix socket client with 15s rate-limiter & privacy masking
+    ├── pulseforge-sync/            # Supabase PostgREST LWW sync engine + tombstone replication + secure-proxy-fetch host whitelist
+    └── pulseforge-desktop/         # Tauri 2.x shell: windows (main + PiP), tray, global shortcuts, autostart, updater, IPC command bindings
 ```
 
 ### Recommended Crate Stack
@@ -97,7 +97,7 @@ flowtrack-rs/
 
 ## 3. Adaptive Eco-Loop & Low-RAM Invariants
 
-In `desktop-app/electron.js` (lines 67–78, 148–240, 842–899, 1098–1116, 1374–1399) and `AGENTS.md`, FlowTrack Pro enforces strict CPU and RAM invariants. The Rust rebuild must preserve every invariant identically:
+In `desktop-app/electron.js` (lines 67–78, 148–240, 842–899, 1098–1116, 1374–1399) and `AGENTS.md`, PulseForge enforces strict CPU and RAM invariants. The Rust rebuild must preserve every invariant identically:
 
 ### 3.1 Eco-Loop Adaptive Polling State Machine
 In `electron.js` (`startActivityTracker`, lines 880–895), the tracker does **not** use a fixed-rate `setInterval`. After each tick completes, it inspects `powerMonitor.getSystemIdleTime()` and schedules the next poll dynamically:
@@ -133,7 +133,7 @@ Currently, `electron.js` spawns `win-tracker.exe` (`desktop-app/win-tracker.cs`,
 3. `GetWindowThreadProcessId(hWnd, out processId)`
 4. `Process.GetProcessById((int)processId).ProcessName`
 
-In Rust (`flowtrack-tracker`), **do not spawn any external helper binary**. Call `GetForegroundWindow`, `GetWindowTextW`, `GetWindowThreadProcessId`, `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` + `QueryFullProcessImageNameW` (or `GetModuleBaseNameW`), and `GetLastInputInfo` + `GetTickCount` directly in-process via `windows-rs`. This eliminates all process-creation overhead (0 child processes, `< 0.5%` idle CPU).
+In Rust (`pulseforge-tracker`), **do not spawn any external helper binary**. Call `GetForegroundWindow`, `GetWindowTextW`, `GetWindowThreadProcessId`, `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` + `QueryFullProcessImageNameW` (or `GetModuleBaseNameW`), and `GetLastInputInfo` + `GetTickCount` directly in-process via `windows-rs`. This eliminates all process-creation overhead (0 child processes, `< 0.5%` idle CPU).
 
 ### 3.3 Memory & ActivityLog Caps
 - **`activityLog` In-Memory Cap**: Strictly bounded to **2,000 entries** (`electron.js:234-236, 1362-1364`). In Rust, use `VecDeque<ActivityEntry>` with `capacity = 2000` and `pop_front()` on overflow.
@@ -150,49 +150,49 @@ In Rust (`flowtrack-tracker`), **do not spawn any external helper binary**. Call
 ### 4.1 Invoke Channels -> `#[tauri::command]`
 | Domain | `preload.js` Invoke Channel | Tauri Command (`#[tauri::command]`) | Notes / Rust Crate |
 | :--- | :--- | :--- | :--- |
-| **Proxy & External** | `secure-proxy-fetch` | `secure_proxy_fetch(url, method, headers, body)` | `flowtrack-sync` (`reqwest` + host whitelist) |
+| **Proxy & External** | `secure-proxy-fetch` | `secure_proxy_fetch(url, method, headers, body)` | `pulseforge-sync` (`reqwest` + host whitelist) |
 | **Proxy & External** | `open-external-link` | `open_external_link(url)` | `tauri_plugin_opener` (http/https only) |
-| **Window Tracking** | `get-active-window` | `get_active_window()` | `flowtrack-tracker` (current + activeWebviewInfo) |
-| **Window Tracking** | `get-foreground-window` | `get_foreground_window()` | `flowtrack-tracker` (raw Win32/OS window) |
-| **Window Tracking** | `get-idle-time-ms` | `get_idle_time_ms()` | `flowtrack-tracker` (`GetLastInputInfo`) |
-| **Window Tracking** | `get-activity-log` | `get_activity_log(date)` | `flowtrack-db` (today cache or `YYYY-MM-DD.json`) |
-| **Window Tracking** | `get-tracked-dates` | `get_tracked_dates()` | `flowtrack-db` (list `YYYY-MM-DD.json` files) |
-| **Window Tracking** | `clear-activity-log` | `clear_activity_log()` | `flowtrack-db` |
-| **Window Tracking** | `export-activity-csv` | `export_activity_csv(date)` | `flowtrack-db` + save dialog |
-| **Window Tracking** | `tracking-capability` | `tracking_capability()` | `flowtrack-tracker` (OS capability report) |
-| **Window Tracking** | `set-focus-session-active` | `set_focus_session_active(active)` | `flowtrack-tracker` |
-| **App Blocker** | `get-block-rules` | `get_block_rules()` | `flowtrack-tracker` |
-| **App Blocker** | `save-block-rules` | `save_block_rules(rules, global_enabled)` | `flowtrack-tracker` |
-| **App Blocker** | `enforce-block-rules` | `enforce_block_rules()` | `flowtrack-tracker` (soft/medium/hard) |
-| **App Blocker** | `sync-hosts-file` | `sync_hosts_file()` | `flowtrack-tracker` (elevated hosts sync) |
-| **App Blocker** | `get-running-apps` | `get_running_apps()` | `flowtrack-tracker` (`sysinfo` / Win32) |
-| **Webview Tracking** | `webview-activity-report` | `webview_activity_report(url, title)` | `flowtrack-tracker` (`activeWebviewInfo`) |
-| **Webview Tracking** | `webview-activity-clear` | `webview_activity_clear()` | `flowtrack-tracker` |
-| **Webview Tracking** | `get-active-webview-domain` | `get_active_webview_domain()` | `flowtrack-tracker` |
-| **WakaTime** | `heartbeat-status` | `heartbeat_status()` | `flowtrack-wakatime` |
-| **WakaTime** | `heartbeat-get-day` | `heartbeat_get_day(date)` | `flowtrack-wakatime` |
-| **WakaTime** | `heartbeat-stats` | `heartbeat_stats(date)` | `flowtrack-wakatime` |
-| **WakaTime** | `heartbeat-clear` | `heartbeat_clear(options)` | `flowtrack-wakatime` |
-| **WakaTime** | `purge-diagnostic-heartbeats` | `purge_diagnostic_heartbeats()` | `flowtrack-wakatime` |
-| **WakaTime** | `open-heartbeat-folder` | `open_heartbeat_folder()` | `flowtrack-desktop` |
-| **WakaTime** | `heartbeat-set-config` | `heartbeat_set_config(cfg)` | `flowtrack-wakatime` |
-| **WakaTime** | `send-test-heartbeat` | `send_test_heartbeat()` | `flowtrack-wakatime` |
-| **WakaTime** | `auto-configure-wakatime-cfg` | `auto_configure_wakatime_cfg()` | `flowtrack-wakatime` (`~/.wakatime.cfg`) |
-| **Discord RPC** | `discord-set-activity` | `discord_set_activity(activity)` | `flowtrack-rpc` |
-| **Discord RPC** | `discord-clear-activity` | `discord_clear_activity()` | `flowtrack-rpc` |
-| **Discord RPC** | `discord-get-status` | `discord_get_status()` | `flowtrack-rpc` |
-| **Discord RPC** | `discord-update-settings` | `discord_update_settings(settings)` | `flowtrack-rpc` + `desktop-settings.json` |
+| **Window Tracking** | `get-active-window` | `get_active_window()` | `pulseforge-tracker` (current + activeWebviewInfo) |
+| **Window Tracking** | `get-foreground-window` | `get_foreground_window()` | `pulseforge-tracker` (raw Win32/OS window) |
+| **Window Tracking** | `get-idle-time-ms` | `get_idle_time_ms()` | `pulseforge-tracker` (`GetLastInputInfo`) |
+| **Window Tracking** | `get-activity-log` | `get_activity_log(date)` | `pulseforge-db` (today cache or `YYYY-MM-DD.json`) |
+| **Window Tracking** | `get-tracked-dates` | `get_tracked_dates()` | `pulseforge-db` (list `YYYY-MM-DD.json` files) |
+| **Window Tracking** | `clear-activity-log` | `clear_activity_log()` | `pulseforge-db` |
+| **Window Tracking** | `export-activity-csv` | `export_activity_csv(date)` | `pulseforge-db` + save dialog |
+| **Window Tracking** | `tracking-capability` | `tracking_capability()` | `pulseforge-tracker` (OS capability report) |
+| **Window Tracking** | `set-focus-session-active` | `set_focus_session_active(active)` | `pulseforge-tracker` |
+| **App Blocker** | `get-block-rules` | `get_block_rules()` | `pulseforge-tracker` |
+| **App Blocker** | `save-block-rules` | `save_block_rules(rules, global_enabled)` | `pulseforge-tracker` |
+| **App Blocker** | `enforce-block-rules` | `enforce_block_rules()` | `pulseforge-tracker` (soft/medium/hard) |
+| **App Blocker** | `sync-hosts-file` | `sync_hosts_file()` | `pulseforge-tracker` (elevated hosts sync) |
+| **App Blocker** | `get-running-apps` | `get_running_apps()` | `pulseforge-tracker` (`sysinfo` / Win32) |
+| **Webview Tracking** | `webview-activity-report` | `webview_activity_report(url, title)` | `pulseforge-tracker` (`activeWebviewInfo`) |
+| **Webview Tracking** | `webview-activity-clear` | `webview_activity_clear()` | `pulseforge-tracker` |
+| **Webview Tracking** | `get-active-webview-domain` | `get_active_webview_domain()` | `pulseforge-tracker` |
+| **WakaTime** | `heartbeat-status` | `heartbeat_status()` | `pulseforge-wakatime` |
+| **WakaTime** | `heartbeat-get-day` | `heartbeat_get_day(date)` | `pulseforge-wakatime` |
+| **WakaTime** | `heartbeat-stats` | `heartbeat_stats(date)` | `pulseforge-wakatime` |
+| **WakaTime** | `heartbeat-clear` | `heartbeat_clear(options)` | `pulseforge-wakatime` |
+| **WakaTime** | `purge-diagnostic-heartbeats` | `purge_diagnostic_heartbeats()` | `pulseforge-wakatime` |
+| **WakaTime** | `open-heartbeat-folder` | `open_heartbeat_folder()` | `pulseforge-desktop` |
+| **WakaTime** | `heartbeat-set-config` | `heartbeat_set_config(cfg)` | `pulseforge-wakatime` |
+| **WakaTime** | `send-test-heartbeat` | `send_test_heartbeat()` | `pulseforge-wakatime` |
+| **WakaTime** | `auto-configure-wakatime-cfg` | `auto_configure_wakatime_cfg()` | `pulseforge-wakatime` (`~/.wakatime.cfg`) |
+| **Discord RPC** | `discord-set-activity` | `discord_set_activity(activity)` | `pulseforge-rpc` |
+| **Discord RPC** | `discord-clear-activity` | `discord_clear_activity()` | `pulseforge-rpc` |
+| **Discord RPC** | `discord-get-status` | `discord_get_status()` | `pulseforge-rpc` |
+| **Discord RPC** | `discord-update-settings` | `discord_update_settings(settings)` | `pulseforge-rpc` + `desktop-settings.json` |
 | **Window & PiP** | `window-minimize`, `window-maximize`, `window-close`, `is-window-maximized` | `window_minimize`, `window_maximize`, `window_close`, `is_window_maximized` | `tauri::WebviewWindow` |
 | **Window & PiP** | `focus-main-window`, `toggle-always-on-top`, `set-taskbar-progress` | `focus_main_window`, `toggle_always_on_top`, `set_taskbar_progress` | `tauri::WebviewWindow` (380x580 compact / 360x240 normal) |
 | **Window & PiP** | `open-pip-window` (`action`: open/close/minimize) | `open_pip_window(action)` | Secondary `WebviewWindow` (`#/pip-widget`) |
 | **Window & PiP** | `sync-timer-state`, `request-timer-sync` | `sync_timer_state(data)`, `request_timer_sync()` | Tauri `emit_to("pip", ...)` / `emit_to("main", ...)` |
 | **Files & Backup** | `save-file-dialog`, `save-image-dialog`, `save-image-file`, `open-image-safely` | `save_file_dialog`, `save_image_dialog`, `save_image_file`, `open_image_safely` | `tauri-plugin-dialog` + `fs` |
-| **Files & Backup** | `export-app-data`, `import-app-data` | `export_app_data`, `import_app_data` | `flowtrack-db` |
-| **Files & Backup** | `get-data-directory-path`, `open-activity-log-folder`, `scan-local-folder`, `open-in-vlc` | `get_data_directory_path`, `open_activity_log_folder`, `scan_local_folder`, `open_in_vlc` | `flowtrack-desktop` |
-| **Settings & OS** | `get-desktop-settings`, `save-desktop-settings`, `set-open-at-login`, `send-windows-toast` | `get_desktop_settings`, `save_desktop_settings`, `set_open_at_login`, `send_windows_toast` | `flowtrack-desktop` |
+| **Files & Backup** | `export-app-data`, `import-app-data` | `export_app_data`, `import_app_data` | `pulseforge-db` |
+| **Files & Backup** | `get-data-directory-path`, `open-activity-log-folder`, `scan-local-folder`, `open-in-vlc` | `get_data_directory_path`, `open_activity_log_folder`, `scan_local_folder`, `open_in_vlc` | `pulseforge-desktop` |
+| **Settings & OS** | `get-desktop-settings`, `save-desktop-settings`, `set-open-at-login`, `send-windows-toast` | `get_desktop_settings`, `save_desktop_settings`, `set_open_at_login`, `send_windows_toast` | `pulseforge-desktop` |
 | **Updater & RAM** | `get-app-version`, `check-for-updates`, `restart-and-install-update`, `purge-memory` | `get_app_version`, `check_for_updates`, `restart_and_install_update`, `purge_memory` | `tauri-plugin-updater` |
-| **Web Portals** | `get-installed-extensions`, `install-extension-folder`, `toggle-extension`, `remove-extension`, `toggle-enhanced-adblock` | `get_installed_extensions`, `install_extension_folder`, `toggle_extension`, `remove_extension`, `toggle_enhanced_adblock` | `flowtrack-desktop` (WebView2 / adblock filter) |
-| **Downloads** | `open-downloads-folder`, `show-item-in-folder` | `open_downloads_folder`, `show_item_in_folder` | `flowtrack-desktop` |
+| **Web Portals** | `get-installed-extensions`, `install-extension-folder`, `toggle-extension`, `remove-extension`, `toggle-enhanced-adblock` | `get_installed_extensions`, `install_extension_folder`, `toggle_extension`, `remove_extension`, `toggle_enhanced_adblock` | `pulseforge-desktop` (WebView2 / adblock filter) |
+| **Downloads** | `open-downloads-folder`, `show-item-in-folder` | `open_downloads_folder`, `show_item_in_folder` | `pulseforge-desktop` |
 
 ### 4.2 Listen Channels -> Tauri Events (`app.emit(...)`)
 All 11 `ALLOWED_LISTEN_CHANNELS` in `desktop-app/preload.js` (lines 84–96) map 1:1 to Tauri events:
@@ -218,7 +218,7 @@ Implemented in `desktop-app/electron-main/wakatime-receiver.js` and started in `
   - `GET /`, `/api`, `/api/v1`, `/api/compat/wakatime/v1`, `/health`, `/api/v1/health` -> service status & `heartbeats_today`
   - `POST /api/v1/users/current/heartbeats` & `/api/compat/wakatime/v1/users/current/heartbeats` (plus `.bulk` variants) -> logs IDE heartbeats with 2-second deduplication (`entity|project|floor(time/2)`)
   - `GET /api/v1/users/current/status` & `/api/v1/users/current/summaries` (plus `/api/compat/wakatime/v1/...`)
-  - `GET /api/0/buckets` & `/api/v1/buckets` -> ActivityWatch read-only buckets (`flowtrack-wakatime-heartbeats`, `flowtrack-activity-window`)
+  - `GET /api/0/buckets` & `/api/v1/buckets` -> ActivityWatch read-only buckets (`pulseforge-wakatime-heartbeats`, `pulseforge-activity-window`)
   - `GET /api/0/buckets/{id}/events` & `/api/v1/buckets/{id}/events` -> read-only event stream (max `limit=500`)
 - **Security Hardening**:
   - Rejects non-loopback `remoteAddress` (`!= 127.0.0.1`, `::1`, `::ffff:127.0.0.1`) with `403`.
@@ -234,11 +234,11 @@ Implemented in `web-app/backend.py` (`DEFAULT_PORT = 5001`, called directly by `
 - `PATCH /subjects/{id}`, `/sessions/{id}`
 - `DELETE /subjects/{id}`, `/sessions/{id}`
 
-In the Rust rebuild, `flowtrack-desktop` can optionally expose this same REST surface on `127.0.0.1:5001` via `axum` so the browser `web-app` build can connect seamlessly without running Python.
+In the Rust rebuild, `pulseforge-desktop` can optionally expose this same REST surface on `127.0.0.1:5001` via `axum` so the browser `web-app` build can connect seamlessly without running Python.
 
 ---
 
-## 6. Discord Binary IPC Framing (`flowtrack-rpc`)
+## 6. Discord Binary IPC Framing (`pulseforge-rpc`)
 
 Implemented in `desktop-app/electron-main/discord-rpc.js` with zero C++ native addons:
 - **Transport**:

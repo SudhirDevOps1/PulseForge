@@ -12,15 +12,14 @@ interface LicenseEntry {
 const LICENSES: LicenseEntry[] = [
   { name: "react", version: "19.2.3", license: "MIT", url: "https://react.dev", description: "UI component architecture" },
   { name: "react-dom", version: "19.2.3", license: "MIT", url: "https://react.dev", description: "DOM renderer for React" },
-  { name: "electron", version: "43.0.0", license: "MIT", url: "https://www.electronjs.org", description: "Cross-platform desktop runtime" },
+  { name: "tauri", version: "2.x", license: "MIT / Apache-2.0", url: "https://v2.tauri.app", description: "Native desktop shell & IPC runtime" },
+  { name: "@tauri-apps/api", version: "2.13.0", license: "MIT / Apache-2.0", url: "https://v2.tauri.app", description: "Frontend bindings for Tauri commands & events" },
   { name: "dexie", version: "4.3.0", license: "Apache-2.0", url: "https://dexie.org", description: "Minimalistic IndexedDB wrapper" },
   { name: "dexie-export-import", version: "4.1.4", license: "Apache-2.0", url: "https://github.com/dexie/Dexie.js", description: "Transactional DB export/import" },
   { name: "lucide-react", version: "0.474.0", license: "ISC", url: "https://lucide.dev", description: "Icons and symbols" },
   { name: "framer-motion", version: "12.35.0", license: "MIT", url: "https://www.framer.com/motion", description: "Smooth animations & transitions" },
   { name: "date-fns", version: "4.1.0", license: "MIT", url: "https://date-fns.org", description: "Modern JavaScript date utility" },
   { name: "recharts", version: "3.8.0", license: "MIT", url: "https://recharts.org", description: "Declarative analytics charts" },
-  { name: "@ghostery/adblocker-electron", version: "2.20.1", license: "MPL-2.0", url: "https://github.com/ghostery/adblocker", description: "Privacy & study ad-shield engine" },
-  { name: "electron-chrome-extensions", version: "4.10.0", license: "MIT", url: "https://github.com/samuelmaddock/electron-chrome-extensions", description: "Opt-in extension runtime" },
   { name: "@mozilla/readability", version: "0.5.0", license: "Apache-2.0", url: "https://github.com/mozilla/readability", description: "Distraction-free article extractor" },
   { name: "dompurify", version: "3.2.4", license: "Apache-2.0 / MPL-2.0", url: "https://github.com/cure53/DOMPurify", description: "XSS sanitizer & HTML security guard" },
   { name: "minisearch", version: "7.1.2", license: "MIT", url: "https://github.com/lucaong/minisearch", description: "In-memory fuzzy text search" },
@@ -92,7 +91,7 @@ export function LicensesModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
         </div>
 
         <div className="px-6 py-3 border-t border-white/10 bg-slate-950/50 flex justify-between items-center text-[11px] text-slate-400">
-          <span>FlowTrack Pro is 100% Free and Open Source.</span>
+          <span>PulseForge is 100% Free and Open Source.</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition-colors"
