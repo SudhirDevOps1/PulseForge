@@ -110,6 +110,14 @@ cargo build --release -p pulseforge-desktop
 # Output: target/release/pulseforge-desktop.exe (~14.2 MB, stripped + LTO)
 ```
 
+### 4. Build the Windows installer (`setup.exe`)
+
+```powershell
+# NSIS installer (requires the UI build from step 1)
+.\ui\node_modules\.bin\tauri.cmd build --bundles nsis
+# Output: target/release/bundle/nsis/PulseForge_0.6.0_x64-setup.exe
+```
+
 > Windows-first: the activity tracker uses Win32 APIs. The core crates (SM-2, DB, crypto, sync, WakaTime receiver, Discord RPC) are platform-agnostic.
 
 ## Quality Gates

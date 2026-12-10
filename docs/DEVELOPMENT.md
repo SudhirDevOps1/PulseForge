@@ -43,6 +43,14 @@ cargo build --release -p pulseforge-desktop  # optimized binary
 cargo run -p pulseforge-desktop              # dev run (UI must be built)
 ```
 
+### Windows installer
+
+```powershell
+# From the repository root, after `cd ui; pnpm build`
+.\ui\node_modules\.bin\tauri.cmd build --bundles nsis
+# Output: target/release/bundle/nsis/PulseForge_0.6.0_x64-setup.exe
+```
+
 ### UI
 
 ```powershell

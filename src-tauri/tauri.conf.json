@@ -24,6 +24,12 @@
     }
   },
   "bundle": {
-    "active": false
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "publisher": "PulseForge Contributors",
+    "shortDescription": "Local-first study & deep-work productivity suite",
+    "longDescription": "PulseForge is a local-first, low-RAM study and deep-work productivity suite built with Rust, Tauri 2 and React 19. It combines focus timers, activity tracking, flashcards, notes, whiteboards and analytics without cloud telemetry.",
+    "category": "Productivity"
   }
 }
