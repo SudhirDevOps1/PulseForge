@@ -8,7 +8,7 @@
     "url": "https://github.com/SudhirDevOps1/PulseForge.git"
   },
   "private": true,
-  "version": "0.6.0",
+  "version": "0.1.0",
   "packageManager": "pnpm@12.10.1",
   "type": "module",
   "scripts": {

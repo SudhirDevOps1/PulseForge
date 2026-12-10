@@ -703,7 +703,7 @@ pub fn send_test_heartbeat(state: State<'_, AppState>) -> Result<Value, String> 
     };
     let rec = state
         .wakatime
-        .record_heartbeat(input, "PulseForge/0.6.0")
+        .record_heartbeat(input, concat!("PulseForge/", env!("CARGO_PKG_VERSION")))
         .ok_or_else(|| "heartbeat was deduplicated or ignored".to_string())?;
     Ok(json!({ "ok": true, "heartbeat": rec }))
 }

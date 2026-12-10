@@ -3045,7 +3045,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-core"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -3062,7 +3062,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-db"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -3082,7 +3082,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-desktop"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -3108,7 +3108,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-rpc"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "serde",
@@ -3120,7 +3120,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-sync"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3136,7 +3136,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-tracker"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3149,7 +3149,7 @@ dependencies = [
 
 [[package]]
 name = "pulseforge-wakatime"
-version = "0.6.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",

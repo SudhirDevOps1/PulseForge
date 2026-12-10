@@ -10,7 +10,7 @@
  *  - System Guide release badges
  */
 
-export const APP_VERSION = "0.6.0";
+export const APP_VERSION = "0.1.0";
 export const APP_NAME = "PulseForge";
 export const APP_EDITION = "2026 Enterprise Edition";
 export const APP_RELEASE_DATE = "2026-12-10";

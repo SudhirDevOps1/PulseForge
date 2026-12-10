@@ -11,7 +11,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.1.0"
 edition = "2021"
 license = "MIT"
 
@@ -58,6 +58,7 @@ windows = { version = "0.58", features = [
 ] }
 
 # Tauri v2
+tauri = { version = "2", features = ["tray-icon"] }
 tauri-build = { version = "2", features = [] }
 tauri-plugin-shell = "2"
 tauri-plugin-notification = "2"

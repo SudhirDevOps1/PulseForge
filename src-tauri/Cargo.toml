@@ -14,7 +14,7 @@ pulseforge-tracker = { workspace = true }
 pulseforge-wakatime = { workspace = true }
 pulseforge-rpc = { workspace = true }
 pulseforge-sync = { workspace = true }
-tauri = { version = "2", features = ["tray-icon"] }
+tauri = { workspace = true }
 tauri-plugin-shell = { workspace = true }
 tauri-plugin-notification = { workspace = true }
 tokio = { workspace = true }

@@ -115,7 +115,7 @@ cargo build --release -p pulseforge-desktop
 ```powershell
 # NSIS installer (requires the UI build from step 1)
 .\ui\node_modules\.bin\tauri.cmd build --bundles nsis
-# Output: target/release/bundle/nsis/PulseForge_0.6.0_x64-setup.exe
+# Output: target/release/bundle/nsis/PulseForge_0.1.0_x64-setup.exe
 ```
 
 > Windows-first: the activity tracker uses Win32 APIs. The core crates (SM-2, DB, crypto, sync, WakaTime receiver, Discord RPC) are platform-agnostic.
@@ -145,6 +145,7 @@ pnpm build
 | [Use Cases](docs/USE_CASES.md) | Real-world workflows for students, developers and researchers |
 | [Architecture](docs/ARCHITECTURE.md) | Runtime, crates, data flow and security boundaries |
 | [Development Guide](docs/DEVELOPMENT.md) | Toolchain, commands, project layout and conventions |
+| [Releasing](docs/RELEASING.md) | SemVer policy, version bumping and the release checklist |
 | [Audit & Plan](docs/AUDIT_AND_PLAN.md) | Repository audit findings and phased roadmap |
 | [Contributing](docs/CONTRIBUTING.md) | Setup, quality gates and commit conventions |
 | [Security Policy](SECURITY.md) | How to report vulnerabilities |
