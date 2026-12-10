@@ -298,11 +298,7 @@ pub fn is_safe_http_url(raw_url: &str) -> bool {
         authority.split(':').next().unwrap_or("")
     };
 
-    if is_disallowed_host(host) {
-        return false;
-    }
-
-    true
+    !is_disallowed_host(host)
 }
 
 /// Sanitizes URLs for UI/webview navigation, allowing only `http:`, `https:`, `blob:`,
